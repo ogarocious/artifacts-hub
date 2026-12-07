@@ -3,9 +3,27 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Loading… · Ogarocious Photos</title>
+<title>Sample Gallery · Ogarocious Photos</title>
+<meta name="description" content="Demo gallery showing cover image, sets filtering, and link-preview metadata." />
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#1f1b15" />
+<link rel="canonical" href="https://photos.ogarocious.com/sample/" />
+
+<!-- Open Graph (static for link unfurlers; fill via render.sh) -->
+<meta property="og:site_name" content="Ogarocious Photos" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://photos.ogarocious.com/sample/" />
+<meta property="og:title" content="Sample Gallery" />
+<meta property="og:description" content="Demo gallery showing cover image, sets filtering, and link-preview metadata." />
+<meta property="og:image" content="https://res.cloudinary.com/demo/image/upload/c_fill,g_auto,w_1200,h_630,f_jpg,q_auto/balloons" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sample Gallery" />
+<meta name="twitter:description" content="Demo gallery showing cover image, sets filtering, and link-preview metadata." />
+<meta name="twitter:image" content="https://res.cloudinary.com/demo/image/upload/c_fill,g_auto,w_1200,h_630,f_jpg,q_auto/balloons" />
+
 <link rel="icon" href="/_shared/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png" />
 <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
@@ -31,10 +49,15 @@
   button.primary{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
   button.primary:hover{background:var(--terracotta-hover);border-color:var(--terracotta-hover)}
   button:disabled{opacity:0.5;cursor:wait}
-  .toolbar{display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem;color:var(--ivory-300);font-size:0.85rem}
+  .toolbar{display:flex;gap:1rem;align-items:center;margin-bottom:0.75rem;color:var(--ivory-300);font-size:0.85rem;flex-wrap:wrap}
   .toolbar a{color:var(--ivory-200);text-decoration:none;cursor:pointer;border-bottom:1px solid transparent}
   .toolbar a:hover{border-bottom-color:var(--terracotta);color:var(--ivory-50)}
   .toolbar a.active{color:var(--terracotta)}
+  .sets-row{display:flex;gap:0.5rem;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap}
+  .sets-row .label{color:var(--ivory-300);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;margin-right:0.25rem}
+  .chip{background:transparent;color:var(--ivory-200);border:1px solid var(--espresso-600);padding:0.35rem 0.8rem;border-radius:999px;font-size:0.8rem;cursor:pointer;transition:all 0.15s}
+  .chip:hover{border-color:var(--ivory-300);color:var(--ivory-50)}
+  .chip.active{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.75rem}
   .tile{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--espresso-800);border-radius:4px;cursor:pointer;transition:transform 0.2s}
   .tile:hover{transform:translateY(-2px)}
@@ -93,6 +116,11 @@
     <span style="margin-left:auto">Click any photo to view full size.</span>
   </div>
 
+  <div class="sets-row" id="sets-row" style="display:none">
+    <span class="label">Sets</span>
+    <button class="chip active" data-set="">All sets</button>
+  </div>
+
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none">No favorites yet. Hover a photo and tap the star.</div>
 
@@ -142,14 +170,44 @@
   const saveFavs = () => localStorage.setItem(favKey, JSON.stringify([...favs]));
   const updateFavCount = () => { document.getElementById('fav-count').textContent = favs.size; };
 
+  // Sets: render chips only when manifest defines them
+  const setsRow = document.getElementById('sets-row');
+  const sets = Array.isArray(m.sets) ? m.sets : [];
+  let currentSet = '';
+  if(sets.length){
+    setsRow.style.display = '';
+    sets.forEach(s => {
+      const btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.dataset.set = s.key;
+      btn.textContent = s.label || s.key;
+      setsRow.appendChild(btn);
+    });
+    setsRow.querySelectorAll('.chip').forEach(c => {
+      c.addEventListener('click', () => {
+        setsRow.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        currentSet = c.dataset.set;
+        render();
+      });
+    });
+  }
+
   // Render grid
   const grid = document.getElementById('grid');
   const empty = document.getElementById('empty');
   let currentFilter = 'all';
 
+  function visiblePhotos(){
+    let list = photos;
+    if(currentSet) list = list.filter(p => Array.isArray(p.sets) && p.sets.includes(currentSet));
+    if(currentFilter === 'favorites') list = list.filter(p => favs.has(p.id));
+    return list;
+  }
+
   function render(){
     grid.innerHTML = '';
-    const list = currentFilter === 'favorites' ? photos.filter(p => favs.has(p.id)) : photos;
+    const list = visiblePhotos();
     if(list.length === 0 && currentFilter === 'favorites'){
       grid.style.display = 'none'; empty.style.display = 'block'; return;
     }
@@ -165,7 +223,7 @@
       tile.querySelector('img').addEventListener('load', e => e.target.classList.add('loaded'));
       tile.addEventListener('click', e => {
         if(e.target.closest('.fav-btn')) return;
-        openLightbox(photos.indexOf(p));
+        openLightbox(visiblePhotos().indexOf(p));
       });
       tile.querySelector('.fav-btn').addEventListener('click', e => {
         e.stopPropagation();
@@ -197,15 +255,17 @@
   function openLightbox(i){ lbIndex = i; showLightbox(); lb.classList.add('open'); }
   function closeLightbox(){ lb.classList.remove('open'); }
   function showLightbox(){
-    const p = photos[lbIndex];
+    const list = visiblePhotos();
+    const p = list[lbIndex];
+    if(!p) return;
     lbImg.src = full(p.id);
     lbImg.alt = p.alt || '';
-    lbPos.textContent = (lbIndex + 1) + ' / ' + photos.length;
+    lbPos.textContent = (lbIndex + 1) + ' / ' + list.length;
     lbDownload.href = dl(p.id, (p.filename || p.id) + '.jpg');
     lbDownload.setAttribute('download', '');
   }
-  function next(){ lbIndex = (lbIndex + 1) % photos.length; showLightbox(); }
-  function prev(){ lbIndex = (lbIndex - 1 + photos.length) % photos.length; showLightbox(); }
+  function next(){ const n = visiblePhotos().length; if(!n) return; lbIndex = (lbIndex + 1) % n; showLightbox(); }
+  function prev(){ const n = visiblePhotos().length; if(!n) return; lbIndex = (lbIndex - 1 + n) % n; showLightbox(); }
 
   lb.querySelector('.lb-close').addEventListener('click', closeLightbox);
   lb.querySelector('.lb-next').addEventListener('click', next);
@@ -221,7 +281,7 @@
   // Download all (client-side zip via JSZip, for small galleries)
   document.getElementById('download-all').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
-    const list = currentFilter === 'favorites' ? photos.filter(p => favs.has(p.id)) : photos;
+    const list = visiblePhotos();
     if(list.length === 0) return;
     if(list.length > 200 && !confirm(`This will zip ${list.length} photos in your browser. Big galleries may be slow — continue?`)) return;
     btn.disabled = true;

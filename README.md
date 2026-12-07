@@ -79,13 +79,14 @@ To add a new client gallery:
 
 1. Upload photos to Cloudinary into folder `photos/<client-slug>/`
 2. Copy `photos/_template/` to `photos/<client-slug>/`
-3. Edit `photos/<client-slug>/manifest.json` with title, date, cloud name, folder path, and the photo `public_id` list
-4. `git commit -am "add <client-slug> gallery"` → `git push`
-5. Live at `https://photos.ogarocious.com/<client-slug>/` in ~30 seconds
+3. Edit `photos/<client-slug>/manifest.json` (title, description, cover, sets, photos, etc.)
+4. Run `./photos/render.sh <client-slug>` to fill the OG/Twitter meta from the manifest
+5. `git commit -am "add <client-slug> gallery"` → `git push`
+6. Live at `https://photos.ogarocious.com/<client-slug>/` in ~30 seconds
 
-See `photos/_template/README.md` for the Cloudinary CLI snippet that builds the `photos` array from a folder listing, and `photos/sample/` for a working example pointed at Cloudinary's public demo cloud.
+See `photos/_template/README.md` for the full field reference and `photos/sample/` for a working example pointed at Cloudinary's public demo cloud.
 
-Galleries are unindexed (robots `noindex`, no root listing). The link IS the password — share it only with the client. No favoriting, proofing, or email delivery; just viewing + per-photo and zip download.
+Galleries are unindexed (robots `noindex`, no root listing). The link IS the password — share it only with the client. Supports: cover image + link-preview cards, favoriting (localStorage), set/collection filter chips, per-photo and zip download. No proofing or email delivery.
 
 ## License
 
