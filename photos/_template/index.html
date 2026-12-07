@@ -74,13 +74,11 @@
   .fav-btn.on{color:var(--terracotta)}
   .fav-btn:hover{color:var(--terracotta)}
   .empty{text-align:center;color:var(--ivory-300);padding:4rem 2rem;border:1px dashed var(--espresso-600);border-radius:6px}
-  footer{margin-top:4rem;padding-top:1.75rem;border-top:1px solid var(--espresso-600);display:flex;align-items:center;justify-content:center;gap:0.9rem;color:var(--ivory-300);font-size:0.8rem}
-  footer a{color:var(--ivory-100);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem}
-  footer a:hover{color:var(--ivory-50)}
-  footer a:hover .mark circle{stroke:var(--ivory-50)}
-  footer .mark{display:block}
-  footer .wordmark{font-family:'Rubik',system-ui,sans-serif;font-weight:500;letter-spacing:-0.01em;font-size:0.95rem}
-  footer .tagline{color:var(--ivory-300);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase}
+  footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--espresso-600);display:flex;flex-direction:column;align-items:center;gap:0.75rem;color:var(--ivory-300);font-size:0.8rem}
+  footer a{display:block;line-height:0;opacity:0.9;transition:opacity 0.15s}
+  footer a:hover{opacity:1}
+  footer .logo{height:40px;width:auto;display:block}
+  footer .tagline{color:var(--ivory-300);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase}
 
   /* Lightbox */
   .lb{position:fixed;inset:0;background:rgba(10,7,5,0.97);display:none;align-items:center;justify-content:center;z-index:100;padding:2rem}
@@ -136,22 +134,10 @@
   <div class="empty" id="empty" style="display:none">No favorites yet. Hover a photo and tap the star.</div>
 
   <footer>
-    <a href="https://ogarocious.com" aria-label="Ogarocious">
-      <!-- Split O: terracotta slash on an ivory O, 60° angle per brand doc -->
-      <svg class="mark" width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <clipPath id="splitO-clip"><circle cx="20" cy="20" r="15" /></clipPath>
-        </defs>
-        <circle cx="20" cy="20" r="15" fill="none" stroke="#f5eee0" stroke-width="3.5" />
-        <g clip-path="url(#splitO-clip)">
-          <rect x="18" y="-6" width="4" height="52" fill="#d4552b" transform="rotate(30 20 20)" />
-        </g>
-      </svg>
-      <span>
-        <span class="wordmark">Ogarocious</span>
-        <span class="tagline" style="display:block;margin-top:0.1rem">Liberation Through Creation</span>
-      </span>
+    <a href="https://ogarocious.com" aria-label="Ogarocious Media">
+      <img class="logo" src="/_shared/omedia-logo.png" alt="Ogarocious Media" />
     </a>
+    <span class="tagline">Liberation Through Creation</span>
   </footer>
 </div>
 
