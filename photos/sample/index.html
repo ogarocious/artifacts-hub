@@ -27,6 +27,11 @@
 <link rel="icon" href="/_shared/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png" />
 <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 <style>
   :root {
@@ -36,13 +41,14 @@
     --terracotta:#d4552b; --terracotta-hover:#b84421;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--espresso-900);color:var(--ivory-50);font-family:'Rubik',system-ui,-apple-system,sans-serif;min-height:100%}
+  html,body{background:var(--espresso-900);color:var(--ivory-50);font-family:'Rubik',system-ui,-apple-system,sans-serif;min-height:100%;-webkit-font-smoothing:antialiased}
   body{background:linear-gradient(180deg,var(--espresso-950) 0%,var(--espresso-900) 100%)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}
   .wrap{max-width:1400px;margin:0 auto;padding:3rem 1.5rem 6rem}
   header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--espresso-600)}
   h1{font-size:2rem;font-weight:600;letter-spacing:-0.02em}
   .meta{color:var(--ivory-200);font-size:0.95rem;margin-top:0.35rem}
-  .count{color:var(--ivory-300);font-size:0.85rem;margin-top:0.25rem}
+  .count{color:var(--ivory-300);font-size:0.75rem;margin-top:0.5rem;font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:0.02em}
   .actions{display:flex;gap:0.75rem;flex-wrap:wrap}
   button{font:inherit;cursor:pointer;background:transparent;color:var(--ivory-100);border:1px solid var(--espresso-600);padding:0.6rem 1.1rem;border-radius:4px;transition:all 0.15s}
   button:hover{border-color:var(--terracotta);color:var(--ivory-50)}
@@ -54,7 +60,7 @@
   .toolbar a:hover{border-bottom-color:var(--terracotta);color:var(--ivory-50)}
   .toolbar a.active{color:var(--terracotta)}
   .sets-row{display:flex;gap:0.5rem;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap}
-  .sets-row .label{color:var(--ivory-300);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;margin-right:0.25rem}
+  .sets-row .label{color:var(--ivory-300);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;margin-right:0.25rem;font-family:'JetBrains Mono',ui-monospace,monospace}
   .chip{background:transparent;color:var(--ivory-200);border:1px solid var(--espresso-600);padding:0.35rem 0.8rem;border-radius:999px;font-size:0.8rem;cursor:pointer;transition:all 0.15s}
   .chip:hover{border-color:var(--ivory-300);color:var(--ivory-50)}
   .chip.active{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
@@ -68,8 +74,13 @@
   .fav-btn.on{color:var(--terracotta)}
   .fav-btn:hover{color:var(--terracotta)}
   .empty{text-align:center;color:var(--ivory-300);padding:4rem 2rem;border:1px dashed var(--espresso-600);border-radius:6px}
-  footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--espresso-600);color:var(--ivory-300);font-size:0.8rem;text-align:center}
-  footer a{color:var(--ivory-200)}
+  footer{margin-top:4rem;padding-top:1.75rem;border-top:1px solid var(--espresso-600);display:flex;align-items:center;justify-content:center;gap:0.9rem;color:var(--ivory-300);font-size:0.8rem}
+  footer a{color:var(--ivory-100);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem}
+  footer a:hover{color:var(--ivory-50)}
+  footer a:hover .mark circle{stroke:var(--ivory-50)}
+  footer .mark{display:block}
+  footer .wordmark{font-family:'Rubik',system-ui,sans-serif;font-weight:500;letter-spacing:-0.01em;font-size:0.95rem}
+  footer .tagline{color:var(--ivory-300);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase}
 
   /* Lightbox */
   .lb{position:fixed;inset:0;background:rgba(10,7,5,0.97);display:none;align-items:center;justify-content:center;z-index:100;padding:2rem}
@@ -125,7 +136,22 @@
   <div class="empty" id="empty" style="display:none">No favorites yet. Hover a photo and tap the star.</div>
 
   <footer>
-    Shot by <a href="https://ogarocious.com">Charles Ogar</a> · Ogarocious
+    <a href="https://ogarocious.com" aria-label="Ogarocious">
+      <!-- Split O: terracotta slash on an ivory O, 60° angle per brand doc -->
+      <svg class="mark" width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="splitO-clip"><circle cx="20" cy="20" r="15" /></clipPath>
+        </defs>
+        <circle cx="20" cy="20" r="15" fill="none" stroke="#f5eee0" stroke-width="3.5" />
+        <g clip-path="url(#splitO-clip)">
+          <rect x="18" y="-6" width="4" height="52" fill="#d4552b" transform="rotate(30 20 20)" />
+        </g>
+      </svg>
+      <span>
+        <span class="wordmark">Ogarocious</span>
+        <span class="tagline" style="display:block;margin-top:0.1rem">Liberation Through Creation</span>
+      </span>
+    </a>
   </footer>
 </div>
 
