@@ -12,6 +12,8 @@ region: nyc
 domains:
   - domain: slides.ogarocious.com
     type: PRIMARY
+  - domain: photos.ogarocious.com
+    type: ALIAS
 
 static_sites:
   - name: slides
@@ -25,3 +27,18 @@ static_sites:
       deploy_on_push: true
     catchall_document: index.html
     index_document: index.html
+
+  - name: photos
+    source_dir: /photos
+    environment_slug: html
+    build_command: ""
+    output_dir: /
+    github:
+      repo: ogarocious/artifacts-hub
+      branch: main
+      deploy_on_push: true
+    catchall_document: index.html
+    index_document: index.html
+    routes:
+      - path: /
+    envs: []

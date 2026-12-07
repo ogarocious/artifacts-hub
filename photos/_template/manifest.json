@@ -1,0 +1,12 @@
+{
+  "title": "Gallery Title",
+  "subtitle": "Short descriptor (event, session type)",
+  "date": "YYYY-MM-DD",
+  "slug": "gallery-slug",
+  "cloud_name": "YOUR_CLOUDINARY_CLOUD_NAME",
+  "folder": "photos/gallery-slug",
+  "photos": [
+    { "id": "DSC_0001", "filename": "DSC_0001", "alt": "" },
+    { "id": "DSC_0002", "filename": "DSC_0002", "alt": "" }
+  ]
+}

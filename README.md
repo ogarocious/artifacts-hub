@@ -10,6 +10,7 @@ Self-contained single-file HTML artifacts, published under the Ogarocious ecosys
 | `proposals.ogarocious.com` | `/proposals` | Client proposals, scope docs |
 | `mockups.ogarocious.com` | `/mockups` | Design mockups, throwaway prototypes |
 | `posts.ogarocious.com` | `/posts` | Long-form essays, notes |
+| `photos.ogarocious.com` | `/photos` | Client photo galleries (Cloudinary-backed) |
 
 Each subdomain is a separate App Platform Static Site pointed at its subfolder in this repo. One git push, all sites redeploy automatically.
 
@@ -69,6 +70,22 @@ Every artifact ships with a full meta stack: canonical URL, Open Graph, Twitter 
 Auto-deploys via DigitalOcean App Platform Static Sites on every push to `main`.
 
 Each subdomain = one App Platform Static Site, `source_dir` set to the subfolder (`/slides`, `/proposals`, etc.). No build command needed (pure static HTML).
+
+## Photo galleries (`/photos`)
+
+Photo galleries follow a different pattern than the other subdomains: the HTML is a shared template that reads a per-gallery `manifest.json` and pulls the actual images from Cloudinary at view time. The repo holds the gallery shell; Cloudinary holds the pixels.
+
+To add a new client gallery:
+
+1. Upload photos to Cloudinary into folder `photos/<client-slug>/`
+2. Copy `photos/_template/` to `photos/<client-slug>/`
+3. Edit `photos/<client-slug>/manifest.json` with title, date, cloud name, folder path, and the photo `public_id` list
+4. `git commit -am "add <client-slug> gallery"` → `git push`
+5. Live at `https://photos.ogarocious.com/<client-slug>/` in ~30 seconds
+
+See `photos/_template/README.md` for the Cloudinary CLI snippet that builds the `photos` array from a folder listing, and `photos/sample/` for a working example pointed at Cloudinary's public demo cloud.
+
+Galleries are unindexed (robots `noindex`, no root listing). The link IS the password — share it only with the client. No favoriting, proofing, or email delivery; just viewing + per-photo and zip download.
 
 ## License
 

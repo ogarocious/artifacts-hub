@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Loading… · Ogarocious Photos</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1f1b15" />
+<link rel="icon" href="/_shared/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png" />
+<link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<style>
+  :root {
+    --espresso-950:#0a0705; --espresso-900:#0f0b08; --espresso-800:#1a1410;
+    --espresso-700:#1f1b15; --espresso-600:#312d23;
+    --ivory-50:#f5eee0; --ivory-100:#d8d1c2; --ivory-200:#b5ae9f; --ivory-300:#8f8878;
+    --terracotta:#d4552b; --terracotta-hover:#b84421;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--espresso-900);color:var(--ivory-50);font-family:'Rubik',system-ui,-apple-system,sans-serif;min-height:100%}
+  body{background:linear-gradient(180deg,var(--espresso-950) 0%,var(--espresso-900) 100%)}
+  .wrap{max-width:1400px;margin:0 auto;padding:3rem 1.5rem 6rem}
+  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--espresso-600)}
+  h1{font-size:2rem;font-weight:600;letter-spacing:-0.02em}
+  .meta{color:var(--ivory-200);font-size:0.95rem;margin-top:0.35rem}
+  .count{color:var(--ivory-300);font-size:0.85rem;margin-top:0.25rem}
+  .actions{display:flex;gap:0.75rem;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;background:transparent;color:var(--ivory-100);border:1px solid var(--espresso-600);padding:0.6rem 1.1rem;border-radius:4px;transition:all 0.15s}
+  button:hover{border-color:var(--terracotta);color:var(--ivory-50)}
+  button.primary{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+  button.primary:hover{background:var(--terracotta-hover);border-color:var(--terracotta-hover)}
+  button:disabled{opacity:0.5;cursor:wait}
+  .toolbar{display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem;color:var(--ivory-300);font-size:0.85rem}
+  .toolbar a{color:var(--ivory-200);text-decoration:none;cursor:pointer;border-bottom:1px solid transparent}
+  .toolbar a:hover{border-bottom-color:var(--terracotta);color:var(--ivory-50)}
+  .toolbar a.active{color:var(--terracotta)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.75rem}
+  .tile{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--espresso-800);border-radius:4px;cursor:pointer;transition:transform 0.2s}
+  .tile:hover{transform:translateY(-2px)}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 0.3s}
+  .tile img.loaded{opacity:1}
+  .fav-btn{position:absolute;top:0.5rem;right:0.5rem;width:2rem;height:2rem;background:rgba(10,7,5,0.6);border:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:1rem;line-height:1;color:var(--ivory-200);opacity:0;transition:opacity 0.15s}
+  .tile:hover .fav-btn,.fav-btn.on{opacity:1}
+  .fav-btn.on{color:var(--terracotta)}
+  .fav-btn:hover{color:var(--terracotta)}
+  .empty{text-align:center;color:var(--ivory-300);padding:4rem 2rem;border:1px dashed var(--espresso-600);border-radius:6px}
+  footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--espresso-600);color:var(--ivory-300);font-size:0.8rem;text-align:center}
+  footer a{color:var(--ivory-200)}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:rgba(10,7,5,0.97);display:none;align-items:center;justify-content:center;z-index:100;padding:2rem}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(245,238,224,0.08);border:none;color:var(--ivory-50);width:3rem;height:3rem;border-radius:50%;cursor:pointer;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+  .lb-nav:hover{background:rgba(245,238,224,0.15)}
+  .lb-prev{left:1.5rem}
+  .lb-next{right:1.5rem}
+  .lb-close{position:absolute;top:1.5rem;right:1.5rem;background:rgba(245,238,224,0.08);border:none;color:var(--ivory-50);width:2.5rem;height:2.5rem;border-radius:50%;cursor:pointer;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .lb-close:hover{background:rgba(245,238,224,0.15)}
+  .lb-toolbar{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;gap:0.5rem;align-items:center;background:rgba(10,7,5,0.6);padding:0.4rem 0.8rem;border-radius:999px;font-size:0.85rem;color:var(--ivory-200)}
+  .lb-toolbar a{color:var(--ivory-50);text-decoration:none;padding:0.3rem 0.8rem;border-radius:999px}
+  .lb-toolbar a:hover{background:rgba(245,238,224,0.12)}
+  .lb-toolbar .dot{opacity:0.4}
+
+  @media (max-width:640px){
+    .wrap{padding:2rem 1rem 4rem}
+    h1{font-size:1.5rem}
+    .grid{grid-template-columns:repeat(2,1fr);gap:0.5rem}
+    .lb-nav{width:2.5rem;height:2.5rem;font-size:1.25rem}
+    .lb-prev{left:0.75rem}
+    .lb-next{right:0.75rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title">Loading…</h1>
+      <div class="meta" id="meta"></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="actions">
+      <button id="download-all" class="primary">Download all</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <a data-filter="all" class="active">All</a>
+    <span class="dot">·</span>
+    <a data-filter="favorites">Favorites (<span id="fav-count">0</span>)</a>
+    <span style="margin-left:auto">Click any photo to view full size.</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No favorites yet. Hover a photo and tap the star.</div>
+
+  <footer>
+    Shot by <a href="https://ogarocious.com">Charles Ogar</a> · Ogarocious
+  </footer>
+</div>
+
+<div class="lb" id="lb">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="" />
+  <button class="lb-nav lb-next" aria-label="Next">›</button>
+  <div class="lb-toolbar">
+    <span id="lb-pos">1 / 1</span>
+    <span class="dot">·</span>
+    <a id="lb-download">Download</a>
+  </div>
+</div>
+
+<script>
+(async function(){
+  const res = await fetch('manifest.json');
+  if(!res.ok){ document.getElementById('title').textContent = 'Gallery not found'; return; }
+  const m = await res.json();
+
+  // Set head + heading
+  document.title = m.title + ' · Ogarocious Photos';
+  document.getElementById('title').textContent = m.title;
+  document.getElementById('meta').textContent = [m.subtitle, m.date].filter(Boolean).join(' · ');
+
+  const cloud = m.cloud_name;
+  const folder = m.folder.replace(/^\/|\/$/g, '');
+  const photos = m.photos || [];
+  document.getElementById('count').textContent = photos.length + ' photo' + (photos.length === 1 ? '' : 's');
+
+  // Cloudinary URL builders
+  const base = `https://res.cloudinary.com/${cloud}/image/upload`;
+  const path = (id) => folder ? `${folder}/${id}` : id;
+  const thumb = (id) => `${base}/c_fill,g_auto,w_600,h_600,f_auto,q_auto/${path(id)}`;
+  const full  = (id) => `${base}/f_auto,q_auto,w_2400/${path(id)}`;
+  const dl    = (id, name) => `${base}/fl_attachment:${encodeURIComponent(name || id)}/${path(id)}`;
+
+  // Favorites in localStorage, scoped to this gallery
+  const favKey = 'fav:' + folder;
+  const favs = new Set(JSON.parse(localStorage.getItem(favKey) || '[]'));
+  const saveFavs = () => localStorage.setItem(favKey, JSON.stringify([...favs]));
+  const updateFavCount = () => { document.getElementById('fav-count').textContent = favs.size; };
+
+  // Render grid
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  let currentFilter = 'all';
+
+  function render(){
+    grid.innerHTML = '';
+    const list = currentFilter === 'favorites' ? photos.filter(p => favs.has(p.id)) : photos;
+    if(list.length === 0 && currentFilter === 'favorites'){
+      grid.style.display = 'none'; empty.style.display = 'block'; return;
+    }
+    grid.style.display = ''; empty.style.display = 'none';
+    list.forEach((p, i) => {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.dataset.id = p.id;
+      tile.innerHTML = `
+        <img loading="lazy" alt="${(p.alt || '').replace(/"/g,'&quot;')}" src="${thumb(p.id)}" />
+        <button class="fav-btn ${favs.has(p.id) ? 'on' : ''}" aria-label="Favorite">${favs.has(p.id) ? '★' : '☆'}</button>
+      `;
+      tile.querySelector('img').addEventListener('load', e => e.target.classList.add('loaded'));
+      tile.addEventListener('click', e => {
+        if(e.target.closest('.fav-btn')) return;
+        openLightbox(photos.indexOf(p));
+      });
+      tile.querySelector('.fav-btn').addEventListener('click', e => {
+        e.stopPropagation();
+        if(favs.has(p.id)){ favs.delete(p.id); e.target.classList.remove('on'); e.target.textContent = '☆'; }
+        else { favs.add(p.id); e.target.classList.add('on'); e.target.textContent = '★'; }
+        saveFavs(); updateFavCount();
+      });
+      grid.appendChild(tile);
+    });
+  }
+
+  // Filter tabs
+  document.querySelectorAll('.toolbar a[data-filter]').forEach(a => {
+    a.addEventListener('click', () => {
+      document.querySelectorAll('.toolbar a[data-filter]').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+      currentFilter = a.dataset.filter;
+      render();
+    });
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lb-img');
+  const lbPos = document.getElementById('lb-pos');
+  const lbDownload = document.getElementById('lb-download');
+  let lbIndex = 0;
+
+  function openLightbox(i){ lbIndex = i; showLightbox(); lb.classList.add('open'); }
+  function closeLightbox(){ lb.classList.remove('open'); }
+  function showLightbox(){
+    const p = photos[lbIndex];
+    lbImg.src = full(p.id);
+    lbImg.alt = p.alt || '';
+    lbPos.textContent = (lbIndex + 1) + ' / ' + photos.length;
+    lbDownload.href = dl(p.id, (p.filename || p.id) + '.jpg');
+    lbDownload.setAttribute('download', '');
+  }
+  function next(){ lbIndex = (lbIndex + 1) % photos.length; showLightbox(); }
+  function prev(){ lbIndex = (lbIndex - 1 + photos.length) % photos.length; showLightbox(); }
+
+  lb.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  lb.querySelector('.lb-next').addEventListener('click', next);
+  lb.querySelector('.lb-prev').addEventListener('click', prev);
+  lb.addEventListener('click', e => { if(e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') next();
+    if(e.key === 'ArrowLeft') prev();
+  });
+
+  // Download all (client-side zip via JSZip, for small galleries)
+  document.getElementById('download-all').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const list = currentFilter === 'favorites' ? photos.filter(p => favs.has(p.id)) : photos;
+    if(list.length === 0) return;
+    if(list.length > 200 && !confirm(`This will zip ${list.length} photos in your browser. Big galleries may be slow — continue?`)) return;
+    btn.disabled = true;
+    const original = btn.textContent;
+    btn.textContent = 'Preparing…';
+    try {
+      const zip = new JSZip();
+      let done = 0;
+      await Promise.all(list.map(async (p) => {
+        const r = await fetch(full(p.id));
+        const blob = await r.blob();
+        zip.file((p.filename || p.id) + '.jpg', blob);
+        done++;
+        btn.textContent = `Preparing… ${done}/${list.length}`;
+      }));
+      btn.textContent = 'Zipping…';
+      const content = await zip.generateAsync({ type: 'blob' }, (meta) => {
+        btn.textContent = `Zipping… ${Math.round(meta.percent)}%`;
+      });
+      const url = URL.createObjectURL(content);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (m.slug || folder.split('/').pop()) + '.zip';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch(err){
+      alert('Download failed: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  });
+
+  updateFavCount();
+  render();
+})();
+</script>
+</body>
+</html>

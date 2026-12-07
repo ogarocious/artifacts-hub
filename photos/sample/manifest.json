@@ -1,0 +1,14 @@
+{
+  "title": "Sample Gallery",
+  "subtitle": "Demo client · event or session name",
+  "date": "2026-12-07",
+  "slug": "sample",
+  "cloud_name": "demo",
+  "folder": "",
+  "photos": [
+    { "id": "balloons", "filename": "balloons", "alt": "Hot air balloons" },
+    { "id": "couple", "filename": "couple", "alt": "Couple portrait" },
+    { "id": "sample", "filename": "sample", "alt": "Sample image" },
+    { "id": "woman", "filename": "woman", "alt": "Woman portrait" }
+  ]
+}
