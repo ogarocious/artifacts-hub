@@ -45,6 +45,9 @@
   body{background:linear-gradient(180deg,var(--espresso-950) 0%,var(--espresso-900) 100%)}
   .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}
   .wrap{max-width:1400px;margin:0 auto;padding:3rem 1.5rem 6rem}
+  .cover{width:100%;aspect-ratio:21/9;background:var(--espresso-800);border-radius:6px;overflow:hidden;margin-bottom:2rem;cursor:pointer;position:relative}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 0.4s}
+  .cover img.loaded{opacity:1}
   header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--espresso-600)}
   h1{font-size:2rem;font-weight:600;letter-spacing:-0.02em}
   .meta{color:var(--ivory-200);font-size:0.95rem;margin-top:0.35rem}
@@ -99,6 +102,7 @@
 
   @media (max-width:640px){
     .wrap{padding:2rem 1rem 4rem}
+    .cover{aspect-ratio:3/2;margin-bottom:1.5rem}
     h1{font-size:1.5rem}
     .grid{grid-template-columns:repeat(2,1fr);gap:0.5rem}
     .lb-nav{width:2.5rem;height:2.5rem;font-size:1.25rem}
@@ -109,6 +113,7 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="cover" id="cover" style="display:none"><img id="cover-img" alt="" /></div>
   <header>
     <div>
       <h1 id="title">Loading…</h1>
@@ -183,8 +188,23 @@
   const base = `https://res.cloudinary.com/${cloud}/image/upload`;
   const path = (id) => folder ? `${folder}/${id}` : id;
   const thumb = (id) => `${base}/c_fill,g_auto,w_600,h_600,f_auto,q_auto/${path(id)}`;
+  const banner = (id) => `${base}/c_fill,g_auto,w_2000,h_858,f_auto,q_auto/${path(id)}`;
   const full  = (id) => `${base}/f_auto,q_auto,w_2400/${path(id)}`;
   const dl    = (id, name) => `${base}/fl_attachment:${encodeURIComponent(name || id)}/${path(id)}`;
+
+  // Cover banner (defaults to first photo if cover not named)
+  const coverId = m.cover || (photos[0] && photos[0].id);
+  if(coverId){
+    const coverEl = document.getElementById('cover');
+    const coverImg = document.getElementById('cover-img');
+    coverImg.src = banner(coverId);
+    coverImg.addEventListener('load', () => coverImg.classList.add('loaded'));
+    coverEl.style.display = '';
+    coverEl.addEventListener('click', () => {
+      const i = visiblePhotos().findIndex(p => p.id === coverId);
+      if(i >= 0) openLightbox(i);
+    });
+  }
 
   // Favorites in localStorage, scoped to this gallery
   const favKey = 'fav:' + folder;
