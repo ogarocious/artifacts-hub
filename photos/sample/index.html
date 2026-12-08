@@ -387,7 +387,7 @@
     const btn = e.currentTarget;
     const list = visiblePhotos();
     if(list.length === 0) return;
-    if(list.length > 200 && !confirm(`This will zip ${list.length} photos in your browser. Big galleries may be slow — continue?`)) return;
+    if(list.length > 200 && !confirm(`This will zip ${list.length} photos in your browser. Big galleries may be slow. Continue?`)) return;
     btn.disabled = true;
     const original = btn.textContent;
     btn.textContent = 'Preparing…';

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>COMTO Golf Tournament 2026 · Ogarocious Photos</title>
+<meta name="description" content="COMTO Golf Tournament 2026, the full event gallery." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1f1b15" />
+<link rel="canonical" href="https://photos.ogarocious.com/comto-golf-2026/" />
+
+<!-- Open Graph (static for link unfurlers; fill via render.sh) -->
+<meta property="og:site_name" content="Ogarocious Photos" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://photos.ogarocious.com/comto-golf-2026/" />
+<meta property="og:title" content="COMTO Golf Tournament 2026" />
+<meta property="og:description" content="COMTO Golf Tournament 2026, the full event gallery." />
+<meta property="og:image" content="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,g_auto,w_1200,h_630,f_jpg,q_auto/photos/comto-golf-2026/COMTO_02_AtomSE_0027" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="COMTO Golf Tournament 2026" />
+<meta name="twitter:description" content="COMTO Golf Tournament 2026, the full event gallery." />
+<meta name="twitter:image" content="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,g_auto,w_1200,h_630,f_jpg,q_auto/photos/comto-golf-2026/COMTO_02_AtomSE_0027" />
+
+<link rel="icon" href="/_shared/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png" />
+<link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<style>
+  :root {
+    --espresso-950:#0a0705; --espresso-900:#0f0b08; --espresso-800:#1a1410;
+    --espresso-700:#1f1b15; --espresso-600:#312d23;
+    --ivory-50:#f5eee0; --ivory-100:#d8d1c2; --ivory-200:#b5ae9f; --ivory-300:#8f8878;
+    --terracotta:#d4552b; --terracotta-hover:#b84421;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--espresso-900);color:var(--ivory-50);font-family:'Rubik',system-ui,-apple-system,sans-serif;min-height:100%;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  body{background:linear-gradient(180deg,var(--espresso-950) 0%,var(--espresso-900) 100%)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}
+
+  /* Hero: full-viewport landing */
+  .hero{position:relative;width:100%;height:100vh;height:100svh;background:var(--espresso-800);overflow:hidden}
+  .hero .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 0.6s}
+  .hero .cover-img.loaded{opacity:1}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,0.35) 0%,rgba(10,7,5,0.2) 40%,rgba(10,7,5,0.55) 100%);pointer-events:none}
+  .hero-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;gap:1.25rem;z-index:2}
+  .hero-content h1{font-size:clamp(2rem,5.5vw,4rem);font-weight:600;letter-spacing:-0.02em;color:var(--ivory-50);text-shadow:0 2px 24px rgba(10,7,5,0.5);line-height:1.1;max-width:18ch}
+  .hero-date{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.85rem;color:var(--ivory-100);letter-spacing:0.18em;text-transform:uppercase;text-shadow:0 1px 10px rgba(10,7,5,0.6)}
+  .view-gallery{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;background:transparent;color:var(--ivory-50);border:1px solid var(--ivory-100);padding:0.85rem 2rem;border-radius:2px;cursor:pointer;transition:all 0.2s;margin-top:0.5rem}
+  .view-gallery:hover{background:var(--ivory-50);color:var(--espresso-900)}
+  .hero-byline{position:absolute;bottom:1.5rem;left:0;right:0;text-align:center;z-index:2;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--ivory-200);text-shadow:0 1px 10px rgba(10,7,5,0.6)}
+
+  /* Sticky nav bar */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(15,11,8,0.88);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--espresso-600);transform:translateY(-100%);transition:transform 0.3s cubic-bezier(.2,.9,.3,1);opacity:0;pointer-events:none}
+  .nav.visible{transform:translateY(0);opacity:1;pointer-events:auto}
+  .nav-inner{max-width:1400px;margin:0 auto;padding:0.85rem 1.5rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+  .nav-title{font-size:0.95rem;font-weight:500;color:var(--ivory-50);white-space:nowrap;letter-spacing:-0.01em}
+  .nav-sets{display:flex;gap:0.4rem;flex-wrap:wrap;flex:1;justify-content:center}
+  .nav-download{flex-shrink:0}
+
+  /* Buttons */
+  button{font:inherit;cursor:pointer;background:transparent;color:var(--ivory-100);border:1px solid var(--espresso-600);padding:0.6rem 1.1rem;border-radius:4px;transition:all 0.15s}
+  button.primary{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;padding:0.55rem 1rem}
+  button:hover{border-color:var(--terracotta);color:var(--ivory-50)}
+  button.primary{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+  button.primary:hover{background:var(--terracotta-hover);border-color:var(--terracotta-hover)}
+  button:disabled{opacity:0.5;cursor:wait}
+
+  /* Gallery section */
+  .gallery{max-width:1400px;margin:0 auto;padding:3rem 1.5rem 6rem}
+  .toolbar{display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem;color:var(--ivory-300);font-size:0.85rem;flex-wrap:wrap}
+  #count{color:var(--ivory-300);font-size:0.72rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;letter-spacing:0.08em;text-transform:uppercase}
+  .toolbar a{color:var(--ivory-200);text-decoration:none;cursor:pointer;border-bottom:1px solid transparent}
+  .toolbar a:hover{border-bottom-color:var(--terracotta);color:var(--ivory-50)}
+  .toolbar a.active{color:var(--terracotta)}
+  .sets-row{display:flex;gap:0.5rem;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap}
+  .sets-row .label{color:var(--ivory-300);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;margin-right:0.25rem;font-family:'JetBrains Mono',ui-monospace,monospace}
+  .chip{background:transparent;color:var(--ivory-200);border:1px solid var(--espresso-600);padding:0.4rem 0.9rem;border-radius:999px;font-size:0.72rem;cursor:pointer;transition:all 0.15s;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;letter-spacing:0.08em;text-transform:uppercase}
+  .chip:hover{border-color:var(--ivory-300);color:var(--ivory-50)}
+  .chip.active{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.75rem}
+  .tile{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--espresso-800);border-radius:4px;cursor:pointer;transition:transform 0.2s}
+  .tile:hover{transform:translateY(-2px)}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 0.3s}
+  .tile img.loaded{opacity:1}
+  .tile-actions{position:absolute;top:0.5rem;right:0.5rem;display:flex;gap:0.35rem;opacity:0;transition:opacity 0.15s}
+  .tile:hover .tile-actions,.tile-actions.pinned{opacity:1}
+  .tile-btn{width:2rem;height:2rem;background:rgba(10,7,5,0.65);border:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:0.95rem;line-height:1;color:var(--ivory-100);cursor:pointer;transition:color 0.15s;text-decoration:none}
+  .tile-btn:hover{color:var(--terracotta)}
+  .fav-btn.on{color:var(--terracotta)}
+  .empty{text-align:center;color:var(--ivory-300);padding:4rem 2rem;border:1px dashed var(--espresso-600);border-radius:6px}
+  footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--espresso-600);display:flex;flex-direction:column;align-items:center;gap:0.75rem;color:var(--ivory-300);font-size:0.8rem}
+  footer a{display:block;line-height:0;opacity:0.9;transition:opacity 0.15s}
+  footer a:hover{opacity:1}
+  footer .logo{height:40px;width:auto;display:block}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:rgba(10,7,5,0.97);display:none;align-items:center;justify-content:center;z-index:100;padding:2rem}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(245,238,224,0.08);border:none;color:var(--ivory-50);width:3rem;height:3rem;border-radius:50%;cursor:pointer;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+  .lb-nav:hover{background:rgba(245,238,224,0.15)}
+  .lb-prev{left:1.5rem}
+  .lb-next{right:1.5rem}
+  .lb-close{position:absolute;top:1.5rem;right:1.5rem;background:rgba(245,238,224,0.08);border:none;color:var(--ivory-50);width:2.5rem;height:2.5rem;border-radius:50%;cursor:pointer;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .lb-close:hover{background:rgba(245,238,224,0.15)}
+  .lb-toolbar{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;gap:0.5rem;align-items:center;background:rgba(10,7,5,0.6);padding:0.4rem 0.8rem;border-radius:999px;font-size:0.85rem;color:var(--ivory-200)}
+  .lb-toolbar a{color:var(--ivory-50);text-decoration:none;padding:0.3rem 0.8rem;border-radius:999px}
+  .lb-toolbar a:hover{background:rgba(245,238,224,0.12)}
+  .lb-toolbar .dot{opacity:0.4}
+
+  @media (max-width:640px){
+    .gallery{padding:2rem 1rem 4rem}
+    .hero-content{gap:1rem;padding:1.5rem}
+    .view-gallery{padding:0.75rem 1.5rem}
+    .nav-inner{padding:0.7rem 1rem;gap:0.75rem}
+    .nav-title{display:none}
+    .nav-sets{justify-content:flex-start}
+    .grid{grid-template-columns:repeat(2,1fr);gap:0.5rem}
+    .tile-actions{opacity:1}
+    .lb-nav{width:2.5rem;height:2.5rem;font-size:1.25rem}
+    .lb-prev{left:0.75rem}
+    .lb-next{right:0.75rem}
+  }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-title" id="nav-title"></div>
+    <div class="nav-sets" id="nav-sets"></div>
+    <button id="download-all" class="primary nav-download">Download all</button>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <img id="cover-img" class="cover-img" alt="" />
+  <div class="scrim"></div>
+  <div class="hero-content">
+    <h1 id="title">Loading…</h1>
+    <div class="hero-date" id="hero-date"></div>
+    <button class="view-gallery" id="view-gallery">View Gallery</button>
+  </div>
+  <div class="hero-byline">Ogarocious Media</div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="toolbar">
+    <a data-filter="all" class="active">All</a>
+    <span class="dot">·</span>
+    <a data-filter="favorites">Favorites (<span id="fav-count">0</span>)</a>
+    <span id="count" style="margin-left:auto"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No favorites yet. Hover a photo and tap the star.</div>
+
+  <footer>
+    <a href="https://ogarocious.com" aria-label="Ogarocious Media">
+      <img class="logo" src="/_shared/omedia-logo.png" alt="Ogarocious Media" />
+    </a>
+  </footer>
+</section>
+
+<div class="lb" id="lb">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="" />
+  <button class="lb-nav lb-next" aria-label="Next">›</button>
+  <div class="lb-toolbar">
+    <span id="lb-pos">1 / 1</span>
+    <span class="dot">·</span>
+    <a id="lb-download">Download</a>
+  </div>
+</div>
+
+<script>
+(async function(){
+  const res = await fetch('manifest.json');
+  if(!res.ok){ document.getElementById('title').textContent = 'Gallery not found'; return; }
+  const m = await res.json();
+
+  // Set head + heading
+  document.title = m.title + ' · Ogarocious Photos';
+  document.getElementById('title').textContent = m.title;
+  document.getElementById('nav-title').textContent = m.title;
+
+  // Formatted date for hero (e.g. "November 16th, 2026")
+  function formatHeroDate(iso){
+    if(!iso) return '';
+    const parts = iso.split('-').map(Number);
+    if(parts.length !== 3 || parts.some(isNaN)) return iso;
+    const [y, mo, d] = parts;
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const ord = (n) => { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); };
+    return `${months[mo-1]} ${ord(d)}, ${y}`;
+  }
+  const heroDateEl = document.getElementById('hero-date');
+  if(m.date){ heroDateEl.textContent = formatHeroDate(m.date); }
+  else if(m.subtitle){ heroDateEl.textContent = m.subtitle; }
+
+  const cloud = m.cloud_name;
+  const folder = m.folder.replace(/^\/|\/$/g, '');
+  const photos = m.photos || [];
+  document.getElementById('count').textContent = photos.length + ' photo' + (photos.length === 1 ? '' : 's');
+
+  // Cloudinary URL builders
+  const base = `https://res.cloudinary.com/${cloud}/image/upload`;
+  const path = (id) => folder ? `${folder}/${id}` : id;
+  const thumb = (id) => `${base}/c_fill,g_auto,w_600,h_600,f_auto,q_auto/${path(id)}`;
+  const banner = (id) => `${base}/c_fill,g_auto,w_2400,h_1350,f_auto,q_auto/${path(id)}`;
+  const full  = (id) => `${base}/f_auto,q_auto,w_2400/${path(id)}`;
+  const dl    = (id, name) => `${base}/fl_attachment:${encodeURIComponent(name || id)}/${path(id)}`;
+
+  // Cover banner (defaults to first photo if cover not named)
+  const coverId = m.cover || (photos[0] && photos[0].id);
+  if(coverId){
+    const coverImg = document.getElementById('cover-img');
+    coverImg.src = banner(coverId);
+    coverImg.addEventListener('load', () => coverImg.classList.add('loaded'));
+  }
+
+  // Favorites in localStorage, scoped to this gallery
+  const favKey = 'fav:' + folder;
+  const favs = new Set(JSON.parse(localStorage.getItem(favKey) || '[]'));
+  const saveFavs = () => localStorage.setItem(favKey, JSON.stringify([...favs]));
+  const updateFavCount = () => { document.getElementById('fav-count').textContent = favs.size; };
+
+  // Sets: render chips into the sticky nav
+  const navSetsEl = document.getElementById('nav-sets');
+  const sets = Array.isArray(m.sets) ? m.sets : [];
+  let currentSet = '';
+  if(sets.length){
+    const allBtn = document.createElement('button');
+    allBtn.className = 'chip active';
+    allBtn.dataset.set = '';
+    allBtn.textContent = 'All';
+    navSetsEl.appendChild(allBtn);
+    sets.forEach(s => {
+      const btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.dataset.set = s.key;
+      btn.textContent = s.label || s.key;
+      navSetsEl.appendChild(btn);
+    });
+    navSetsEl.querySelectorAll('.chip').forEach(c => {
+      c.addEventListener('click', () => {
+        navSetsEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        currentSet = c.dataset.set;
+        render();
+      });
+    });
+  }
+
+  // View Gallery button → scroll to gallery
+  document.getElementById('view-gallery').addEventListener('click', () => {
+    document.getElementById('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Sticky nav: appears past hero, hides on scroll down, reveals on scroll up
+  const navEl = document.getElementById('nav');
+  const heroEl = document.getElementById('hero');
+  let lastY = 0;
+  let ticking = false;
+  function updateNav(){
+    const y = window.scrollY;
+    const heroBottom = heroEl.offsetHeight;
+    const pastHero = y > heroBottom - 80;
+    const scrollingDown = y > lastY && y - lastY > 4;
+    const scrollingUp   = y < lastY && lastY - y > 4;
+    if(pastHero){
+      if(scrollingUp) navEl.classList.add('visible');
+      else if(scrollingDown) navEl.classList.remove('visible');
+      else if(!navEl.classList.contains('visible') && y < lastY + 1) navEl.classList.add('visible');
+    } else {
+      navEl.classList.remove('visible');
+    }
+    lastY = y;
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if(!ticking){ requestAnimationFrame(updateNav); ticking = true; }
+  }, { passive: true });
+
+  // Render grid
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  let currentFilter = 'all';
+
+  function visiblePhotos(){
+    let list = photos;
+    if(currentSet) list = list.filter(p => Array.isArray(p.sets) && p.sets.includes(currentSet));
+    if(currentFilter === 'favorites') list = list.filter(p => favs.has(p.id));
+    return list;
+  }
+
+  function render(){
+    grid.innerHTML = '';
+    const list = visiblePhotos();
+    if(list.length === 0 && currentFilter === 'favorites'){
+      grid.style.display = 'none'; empty.style.display = 'block'; return;
+    }
+    grid.style.display = ''; empty.style.display = 'none';
+    list.forEach((p, i) => {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.dataset.id = p.id;
+      const dlName = (p.filename || p.id) + '.jpg';
+      tile.innerHTML = `
+        <img loading="lazy" alt="${(p.alt || '').replace(/"/g,'&quot;')}" src="${thumb(p.id)}" />
+        <div class="tile-actions ${favs.has(p.id) ? 'pinned' : ''}">
+          <a class="tile-btn dl-btn" href="${dl(p.id, dlName)}" download aria-label="Download" title="Download">↓</a>
+          <button class="tile-btn fav-btn ${favs.has(p.id) ? 'on' : ''}" aria-label="Favorite">${favs.has(p.id) ? '★' : '☆'}</button>
+        </div>
+      `;
+      tile.querySelector('img').addEventListener('load', e => e.target.classList.add('loaded'));
+      tile.addEventListener('click', e => {
+        if(e.target.closest('.tile-actions')) return;
+        openLightbox(visiblePhotos().indexOf(p));
+      });
+      tile.querySelector('.fav-btn').addEventListener('click', e => {
+        e.stopPropagation();
+        const btn = e.currentTarget;
+        const actions = tile.querySelector('.tile-actions');
+        if(favs.has(p.id)){ favs.delete(p.id); btn.classList.remove('on'); btn.textContent = '☆'; actions.classList.remove('pinned'); }
+        else { favs.add(p.id); btn.classList.add('on'); btn.textContent = '★'; actions.classList.add('pinned'); }
+        saveFavs(); updateFavCount();
+      });
+      tile.querySelector('.dl-btn').addEventListener('click', e => e.stopPropagation());
+      grid.appendChild(tile);
+    });
+  }
+
+  // Filter tabs
+  document.querySelectorAll('.toolbar a[data-filter]').forEach(a => {
+    a.addEventListener('click', () => {
+      document.querySelectorAll('.toolbar a[data-filter]').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+      currentFilter = a.dataset.filter;
+      render();
+    });
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lb-img');
+  const lbPos = document.getElementById('lb-pos');
+  const lbDownload = document.getElementById('lb-download');
+  let lbIndex = 0;
+
+  function openLightbox(i){ lbIndex = i; showLightbox(); lb.classList.add('open'); }
+  function closeLightbox(){ lb.classList.remove('open'); }
+  function showLightbox(){
+    const list = visiblePhotos();
+    const p = list[lbIndex];
+    if(!p) return;
+    lbImg.src = full(p.id);
+    lbImg.alt = p.alt || '';
+    lbPos.textContent = (lbIndex + 1) + ' / ' + list.length;
+    lbDownload.href = dl(p.id, (p.filename || p.id) + '.jpg');
+    lbDownload.setAttribute('download', '');
+  }
+  function next(){ const n = visiblePhotos().length; if(!n) return; lbIndex = (lbIndex + 1) % n; showLightbox(); }
+  function prev(){ const n = visiblePhotos().length; if(!n) return; lbIndex = (lbIndex - 1 + n) % n; showLightbox(); }
+
+  lb.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  lb.querySelector('.lb-next').addEventListener('click', next);
+  lb.querySelector('.lb-prev').addEventListener('click', prev);
+  lb.addEventListener('click', e => { if(e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') next();
+    if(e.key === 'ArrowLeft') prev();
+  });
+
+  // Download all (client-side zip via JSZip, for small galleries)
+  document.getElementById('download-all').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const list = visiblePhotos();
+    if(list.length === 0) return;
+    if(list.length > 200 && !confirm(`This will zip ${list.length} photos in your browser. Big galleries may be slow. Continue?`)) return;
+    btn.disabled = true;
+    const original = btn.textContent;
+    btn.textContent = 'Preparing…';
+    try {
+      const zip = new JSZip();
+      let done = 0;
+      await Promise.all(list.map(async (p) => {
+        const r = await fetch(full(p.id));
+        const blob = await r.blob();
+        zip.file((p.filename || p.id) + '.jpg', blob);
+        done++;
+        btn.textContent = `Preparing… ${done}/${list.length}`;
+      }));
+      btn.textContent = 'Zipping…';
+      const content = await zip.generateAsync({ type: 'blob' }, (meta) => {
+        btn.textContent = `Zipping… ${Math.round(meta.percent)}%`;
+      });
+      const url = URL.createObjectURL(content);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (m.slug || folder.split('/').pop()) + '.zip';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch(err){
+      alert('Download failed: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  });
+
+  updateFavCount();
+  render();
+})();
+</script>
+</body>
+</html>

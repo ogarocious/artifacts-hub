@@ -39,6 +39,21 @@ static_sites:
       deploy_on_push: true
     catchall_document: index.html
     index_document: index.html
-    routes:
-      - path: /
     envs: []
+
+# Route by hostname. Both sites serve from "/", so each host gets its own rule.
+# Specific hosts first; slides is the fallback for everything else.
+ingress:
+  rules:
+    - component:
+        name: photos
+      match:
+        authority:
+          exact: photos.ogarocious.com
+        path:
+          prefix: /
+    - component:
+        name: slides
+      match:
+        path:
+          prefix: /
