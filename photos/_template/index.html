@@ -220,7 +220,8 @@
   const banner = (id) => `${base}/c_fill,g_auto,w_2400,h_1350,f_auto,q_auto/${path(id)}`;
   const full  = (id) => `${base}/f_auto,q_auto,w_2400/${path(id)}`;
   const peek  = (id) => `${base}/f_auto,q_auto,w_400/${path(id)}`; // small uncropped preview shown while full loads
-  const dl    = (id, name) => `${base}/fl_attachment:${encodeURIComponent(name || id)}/${path(id)}`;
+  // Cloudinary adds the extension itself; a "." in the attachment name is read as a flag and returns 400
+  const dl    = (id, name) => `${base}/fl_attachment:${encodeURIComponent((name || id).replace(/\.[a-z0-9]+$/i, ''))}/${path(id)}`;
 
   // Cover banner (defaults to first photo if cover not named)
   const coverId = m.cover || (photos[0] && photos[0].id);
@@ -428,7 +429,7 @@
       const zip = new JSZip();
       let done = 0;
       await Promise.all(list.map(async (p) => {
-        const r = await fetch(full(p.id));
+        const r = await fetch(`${base}/${path(p.id)}`); // original JPEG, not the 2400px web version
         const blob = await r.blob();
         zip.file((p.filename || p.id) + '.jpg', blob);
         done++;
