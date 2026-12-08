@@ -104,7 +104,10 @@
   /* Lightbox */
   .lb{position:fixed;inset:0;background:rgba(10,7,5,0.97);display:none;align-items:center;justify-content:center;z-index:100;padding:2rem}
   .lb.open{display:flex}
-  .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
+  .lb img,.lb video{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
+  .lb video{max-height:calc(100% - 4rem);background:#000}
+  .tile .play{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);width:3.25rem;height:3.25rem;border-radius:50%;background:rgba(10,7,5,0.6);color:var(--ivory-50);display:flex;align-items:center;justify-content:center;font-size:1.2rem;padding-left:0.2rem;pointer-events:none}
+  .tile .reel-tag{position:absolute;left:0.5rem;bottom:0.5rem;background:rgba(10,7,5,0.65);color:var(--ivory-50);font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 0.55rem;border-radius:999px;pointer-events:none}
   .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(245,238,224,0.08);border:none;color:var(--ivory-50);width:3rem;height:3rem;border-radius:50%;cursor:pointer;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
   .lb-nav:hover{background:rgba(245,238,224,0.15)}
   .lb-prev{left:1.5rem}
@@ -175,6 +178,7 @@
   <button class="lb-close" aria-label="Close">×</button>
   <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
   <img id="lb-img" alt="" />
+  <video id="lb-video" controls playsinline preload="metadata" style="display:none"></video>
   <button class="lb-nav lb-next" aria-label="Next">›</button>
   <div class="lb-toolbar">
     <span id="lb-pos">1 / 1</span>
@@ -211,7 +215,10 @@
   const cloud = m.cloud_name;
   const folder = m.folder.replace(/^\/|\/$/g, '');
   const photos = m.photos || [];
-  document.getElementById('count').textContent = photos.length + ' photo' + (photos.length === 1 ? '' : 's');
+  const isVideo = (p) => p.type === 'video';
+  const nPhotos = photos.filter(p => !isVideo(p)).length;
+  const nReels = photos.length - nPhotos;
+  document.getElementById('count').textContent = nPhotos + ' photo' + (nPhotos === 1 ? '' : 's') + (nReels ? ' · ' + nReels + ' reel' + (nReels === 1 ? '' : 's') : '');
 
   // Cloudinary URL builders
   const base = `https://res.cloudinary.com/${cloud}/image/upload`;
@@ -219,6 +226,12 @@
   const thumb = (id) => `${base}/c_fill,g_auto,w_600,h_600,f_auto,q_auto/${path(id)}`;
   const banner = (id) => `${base}/c_fill,g_auto,w_2400,h_1350,f_auto,q_auto/${path(id)}`;
   const full  = (id) => `${base}/f_auto,q_auto,w_2400/${path(id)}`;
+  const vbase = `https://res.cloudinary.com/${cloud}/video/upload`;
+  const poster = (p) => `${base}/c_fill,g_north,w_600,h_600,f_auto,q_auto/${path(p.poster || p.id)}`;
+  const videoSrc = (id) => `${vbase}/${path(id)}.mp4`;
+  const vdl = (id, name) => `${vbase}/fl_attachment:${encodeURIComponent(name || id)}/${path(id)}.mp4`;
+  const tileSrc = (p) => isVideo(p) ? poster(p) : thumb(p.id);
+  const dlFor = (p) => isVideo(p) ? vdl(p.id, p.filename) : dl(p.id, (p.filename || p.id) + '.jpg');
   const peek  = (id) => `${base}/f_auto,q_auto,w_400/${path(id)}`; // small uncropped preview shown while full loads
   // Cloudinary adds the extension itself; a "." in the attachment name is read as a flag and returns 400
   const dl    = (id, name) => `${base}/fl_attachment:${encodeURIComponent((name || id).replace(/\.[a-z0-9]+$/i, ''))}/${path(id)}`;
@@ -320,9 +333,10 @@
       tile.dataset.id = p.id;
       const dlName = (p.filename || p.id) + '.jpg';
       tile.innerHTML = `
-        <img loading="lazy" alt="${(p.alt || '').replace(/"/g,'&quot;')}" src="${thumb(p.id)}" />
+        <img loading="lazy" alt="${(p.alt || '').replace(/"/g,'&quot;')}" src="${tileSrc(p)}" />
+        ${isVideo(p) ? `<span class="play">▶</span><span class="reel-tag">${p.label || 'Reel'}</span>` : ''}
         <div class="tile-actions ${favs.has(p.id) ? 'pinned' : ''}">
-          <a class="tile-btn dl-btn" href="${dl(p.id, dlName)}" download aria-label="Download" title="Download">↓</a>
+          <a class="tile-btn dl-btn" href="${dlFor(p)}" download aria-label="Download" title="Download">↓</a>
           <button class="tile-btn fav-btn ${favs.has(p.id) ? 'on' : ''}" aria-label="Favorite">${favs.has(p.id) ? '★' : '☆'}</button>
         </div>
       `;
@@ -358,6 +372,7 @@
   // Lightbox
   const lb = document.getElementById('lb');
   const lbImg = document.getElementById('lb-img');
+  const lbVideo = document.getElementById('lb-video');
   const lbPos = document.getElementById('lb-pos');
   const lbDownload = document.getElementById('lb-download');
   let lbIndex = 0;
@@ -369,7 +384,7 @@
     const n = list.length;
     [1, 2, -1].forEach(d => {
       const q = list[(lbIndex + d + n) % n];
-      if(!q) return;
+      if(!q || isVideo(q)) return;
       const u = full(q.id);
       if(loadedFull.has(u) || preloading.has(u)) return;
       const im = new Image();
@@ -381,11 +396,27 @@
   }
 
   function openLightbox(i){ lbIndex = i; showLightbox(); lb.classList.add('open'); }
-  function closeLightbox(){ lb.classList.remove('open'); }
+  function closeLightbox(){ lb.classList.remove('open'); lbVideo.pause(); }
   function showLightbox(){
     const list = visiblePhotos();
     const p = list[lbIndex];
     if(!p) return;
+    lbVideo.pause();
+    if(isVideo(p)){
+      ++lbToken;
+      lbImg.style.display = 'none';
+      lbVideo.style.display = '';
+      lbVideo.poster = `${base}/f_auto,q_auto,w_1080/${path(p.poster || p.id)}`;
+      lbVideo.src = videoSrc(p.id);
+      lbVideo.play().catch(() => {});
+      lbPos.textContent = (lbIndex + 1) + ' / ' + list.length;
+      lbDownload.href = dlFor(p);
+      lbDownload.setAttribute('download', '');
+      return;
+    }
+    lbVideo.style.display = 'none';
+    lbVideo.removeAttribute('src'); lbVideo.load();
+    lbImg.style.display = '';
     const want = full(p.id);
     const token = ++lbToken;
     if(loadedFull.has(want)){
@@ -399,7 +430,7 @@
     preloadAround(list);
     lbImg.alt = p.alt || '';
     lbPos.textContent = (lbIndex + 1) + ' / ' + list.length;
-    lbDownload.href = dl(p.id, (p.filename || p.id) + '.jpg');
+    lbDownload.href = dlFor(p);
     lbDownload.setAttribute('download', '');
   }
   function next(){ const n = visiblePhotos().length; if(!n) return; lbIndex = (lbIndex + 1) % n; showLightbox(); }
@@ -419,7 +450,7 @@
   // Download all (client-side zip via JSZip, for small galleries)
   document.getElementById('download-all').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
-    const list = visiblePhotos();
+    const list = visiblePhotos().filter(p => !isVideo(p));
     if(list.length === 0) return;
     if(list.length > 200 && !confirm(`This will zip ${list.length} photos in your browser. Big galleries may be slow. Continue?`)) return;
     btn.disabled = true;

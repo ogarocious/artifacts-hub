@@ -9,6 +9,10 @@
   "cover": "COMTO_02_AtomSE_0027",
   "sets": [
     {
+      "key": "reels",
+      "label": "▶ Reels"
+    },
+    {
       "key": "registration",
       "label": "Registration & Breakfast"
     },
@@ -38,6 +42,50 @@
     }
   ],
   "photos": [
+    {
+      "id": "COMTO_Reel_Recap",
+      "filename": "COMTO_Reel_Recap",
+      "type": "video",
+      "poster": "COMTO_Cover_Recap",
+      "label": "Day Recap",
+      "alt": "Day Recap reel",
+      "sets": [
+        "reels"
+      ]
+    },
+    {
+      "id": "COMTO_Reel_Rollout",
+      "filename": "COMTO_Reel_Rollout",
+      "type": "video",
+      "poster": "COMTO_Cover_Rollout",
+      "label": "Rollout",
+      "alt": "Rollout reel",
+      "sets": [
+        "reels"
+      ]
+    },
+    {
+      "id": "COMTO_Reel_Foursomes",
+      "filename": "COMTO_Reel_Foursomes",
+      "type": "video",
+      "poster": "COMTO_Cover_Foursomes",
+      "label": "Foursomes",
+      "alt": "Foursomes reel",
+      "sets": [
+        "reels"
+      ]
+    },
+    {
+      "id": "COMTO_Reel_Winners",
+      "filename": "COMTO_Reel_Winners",
+      "type": "video",
+      "poster": "COMTO_Cover_Winners",
+      "label": "Winners",
+      "alt": "Winners reel",
+      "sets": [
+        "reels"
+      ]
+    },
     {
       "id": "COMTO_01_M6II-16mm_8720",
       "filename": "COMTO_01_M6II-16mm_8720",
