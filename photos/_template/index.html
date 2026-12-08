@@ -219,6 +219,7 @@
   const thumb = (id) => `${base}/c_fill,g_auto,w_600,h_600,f_auto,q_auto/${path(id)}`;
   const banner = (id) => `${base}/c_fill,g_auto,w_2400,h_1350,f_auto,q_auto/${path(id)}`;
   const full  = (id) => `${base}/f_auto,q_auto,w_2400/${path(id)}`;
+  const peek  = (id) => `${base}/f_auto,q_auto,w_400/${path(id)}`; // small uncropped preview shown while full loads
   const dl    = (id, name) => `${base}/fl_attachment:${encodeURIComponent(name || id)}/${path(id)}`;
 
   // Cover banner (defaults to first photo if cover not named)
@@ -359,6 +360,24 @@
   const lbPos = document.getElementById('lb-pos');
   const lbDownload = document.getElementById('lb-download');
   let lbIndex = 0;
+  let lbToken = 0;
+  const loadedFull = new Set();
+  const preloading = new Map();
+  // Load the next two and the previous photo in the background so arrow keys feel instant
+  function preloadAround(list){
+    const n = list.length;
+    [1, 2, -1].forEach(d => {
+      const q = list[(lbIndex + d + n) % n];
+      if(!q) return;
+      const u = full(q.id);
+      if(loadedFull.has(u) || preloading.has(u)) return;
+      const im = new Image();
+      im.onload = () => { loadedFull.add(u); preloading.delete(u); };
+      im.onerror = () => preloading.delete(u);
+      preloading.set(u, im);
+      im.src = u;
+    });
+  }
 
   function openLightbox(i){ lbIndex = i; showLightbox(); lb.classList.add('open'); }
   function closeLightbox(){ lb.classList.remove('open'); }
@@ -366,7 +385,17 @@
     const list = visiblePhotos();
     const p = list[lbIndex];
     if(!p) return;
-    lbImg.src = full(p.id);
+    const want = full(p.id);
+    const token = ++lbToken;
+    if(loadedFull.has(want)){
+      lbImg.src = want;
+    } else {
+      lbImg.src = peek(p.id);                       // instant soft preview, never the previous photo
+      const im = new Image();
+      im.onload = () => { loadedFull.add(want); if(token === lbToken) lbImg.src = want; };
+      im.src = want;
+    }
+    preloadAround(list);
     lbImg.alt = p.alt || '';
     lbPos.textContent = (lbIndex + 1) + ' / ' + list.length;
     lbDownload.href = dl(p.id, (p.filename || p.id) + '.jpg');
