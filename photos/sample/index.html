@@ -74,7 +74,7 @@
   button:disabled{opacity:0.5;cursor:wait}
 
   /* Gallery section */
-  .gallery{max-width:1400px;margin:0 auto;padding:3rem 1.5rem 6rem}
+  .gallery{max-width:1400px;margin:0 auto;padding:3rem 1.5rem 6rem;min-height:100vh}
   .toolbar{display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem;color:var(--ivory-300);font-size:0.85rem;flex-wrap:wrap}
   #count{color:var(--ivory-300);font-size:0.72rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;letter-spacing:0.08em;text-transform:uppercase}
   .toolbar a{color:var(--ivory-200);text-decoration:none;cursor:pointer;border-bottom:1px solid transparent}
@@ -159,6 +159,8 @@
     <span id="count" style="margin-left:auto"></span>
   </div>
 
+  <div class="sets-row" id="sets-row" style="display:none"></div>
+
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none">No favorites yet. Hover a photo and tap the star.</div>
 
@@ -237,27 +239,28 @@
   const navSetsEl = document.getElementById('nav-sets');
   const sets = Array.isArray(m.sets) ? m.sets : [];
   let currentSet = '';
-  if(sets.length){
-    const allBtn = document.createElement('button');
-    allBtn.className = 'chip active';
-    allBtn.dataset.set = '';
-    allBtn.textContent = 'All';
-    navSetsEl.appendChild(allBtn);
-    sets.forEach(s => {
+  const setsRowEl = document.getElementById('sets-row');
+  function makeChips(container){
+    const all = [{key:'', label:'All'}].concat(sets.map(x => ({key:x.key, label:x.label || x.key})));
+    all.forEach(x => {
       const btn = document.createElement('button');
-      btn.className = 'chip';
-      btn.dataset.set = s.key;
-      btn.textContent = s.label || s.key;
-      navSetsEl.appendChild(btn);
+      btn.className = 'chip' + (x.key === '' ? ' active' : '');
+      btn.dataset.set = x.key;
+      btn.textContent = x.label;
+      btn.addEventListener('click', () => setSet(x.key, true));
+      container.appendChild(btn);
     });
-    navSetsEl.querySelectorAll('.chip').forEach(c => {
-      c.addEventListener('click', () => {
-        navSetsEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
-        c.classList.add('active');
-        currentSet = c.dataset.set;
-        render();
-      });
-    });
+  }
+  function setSet(key, scroll){
+    currentSet = key;
+    document.querySelectorAll('.chip[data-set]').forEach(x => x.classList.toggle('active', x.dataset.set === key));
+    render();
+    if(scroll) document.getElementById('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if(sets.length){
+    makeChips(navSetsEl);
+    makeChips(setsRowEl);
+    setsRowEl.style.display = '';
   }
 
   // View Gallery button → scroll to gallery
@@ -345,7 +348,8 @@
       document.querySelectorAll('.toolbar a[data-filter]').forEach(x => x.classList.remove('active'));
       a.classList.add('active');
       currentFilter = a.dataset.filter;
-      render();
+      if(currentFilter === 'all' && currentSet) setSet('', false);
+      else render();
     });
   });
 
