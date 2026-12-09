@@ -10,15 +10,41 @@
   "cover": "EXMEX_8487_nochairs",
   "sets": [
     {
+      "key": "reels",
+      "label": "▶ Reels"
+    },
+    {
       "key": "day1",
-      "label": "Day 1 \u00b7 Nov 12"
+      "label": "Day 1 · Nov 12"
     },
     {
       "key": "day2",
-      "label": "Day 2 \u00b7 Nov 13"
+      "label": "Day 2 · Nov 13"
     }
   ],
   "photos": [
+    {
+      "id": "EXMEX_Reel_Day1",
+      "filename": "EXMEX_Reel_Day1",
+      "type": "video",
+      "poster": "EXMEX_Reel_Day1_Poster",
+      "label": "Day 1 Reel",
+      "alt": "EXMEX 2026 Day 1 reel",
+      "sets": [
+        "reels"
+      ]
+    },
+    {
+      "id": "EXMEX_Reel_Day2",
+      "filename": "EXMEX_Reel_Day2",
+      "type": "video",
+      "poster": "EXMEX_Reel_Day2_Poster",
+      "label": "Day 2 Reel",
+      "alt": "EXMEX 2026 Day 2 reel",
+      "sets": [
+        "reels"
+      ]
+    },
     {
       "id": "EXMEX_8427",
       "filename": "EXMEX_8427",
