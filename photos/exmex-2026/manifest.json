@@ -1,0 +1,814 @@
+{
+  "title": "EXMEX 2026",
+  "subtitle": "2 days. One track. All Elixir.",
+  "description": "EXMEX 2026 at Capital Factory, the full conference gallery.",
+  "date": "2026-11-12",
+  "slug": "exmex-2026",
+  "cloud_name": "dcgtlbcof",
+  "folder": "photos/exmex-2026",
+  "cover": "EXMEX_8487",
+  "sets": [
+    {
+      "key": "day1",
+      "label": "Day 1 \u00b7 Nov 12"
+    },
+    {
+      "key": "day2",
+      "label": "Day 2 \u00b7 Nov 13"
+    }
+  ],
+  "photos": [
+    {
+      "id": "EXMEX_8427",
+      "filename": "EXMEX_8427",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8428",
+      "filename": "EXMEX_8428",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8429",
+      "filename": "EXMEX_8429",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8434",
+      "filename": "EXMEX_8434",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8435",
+      "filename": "EXMEX_8435",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8437",
+      "filename": "EXMEX_8437",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8442",
+      "filename": "EXMEX_8442",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8444",
+      "filename": "EXMEX_8444",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8446",
+      "filename": "EXMEX_8446",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8450",
+      "filename": "EXMEX_8450",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8451",
+      "filename": "EXMEX_8451",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8457",
+      "filename": "EXMEX_8457",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8458",
+      "filename": "EXMEX_8458",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8459",
+      "filename": "EXMEX_8459",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8467",
+      "filename": "EXMEX_8467",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8472",
+      "filename": "EXMEX_8472",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8474",
+      "filename": "EXMEX_8474",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8477",
+      "filename": "EXMEX_8477",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8482",
+      "filename": "EXMEX_8482",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8487",
+      "filename": "EXMEX_8487",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8491",
+      "filename": "EXMEX_8491",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8496",
+      "filename": "EXMEX_8496",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8498",
+      "filename": "EXMEX_8498",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8505",
+      "filename": "EXMEX_8505",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8508",
+      "filename": "EXMEX_8508",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8513",
+      "filename": "EXMEX_8513",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8515",
+      "filename": "EXMEX_8515",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8522",
+      "filename": "EXMEX_8522",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8528",
+      "filename": "EXMEX_8528",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8529",
+      "filename": "EXMEX_8529",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8530",
+      "filename": "EXMEX_8530",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8531",
+      "filename": "EXMEX_8531",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8532",
+      "filename": "EXMEX_8532",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8533",
+      "filename": "EXMEX_8533",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8534",
+      "filename": "EXMEX_8534",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8538",
+      "filename": "EXMEX_8538",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8539",
+      "filename": "EXMEX_8539",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8541",
+      "filename": "EXMEX_8541",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8543",
+      "filename": "EXMEX_8543",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8546",
+      "filename": "EXMEX_8546",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8549",
+      "filename": "EXMEX_8549",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8551",
+      "filename": "EXMEX_8551",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8552",
+      "filename": "EXMEX_8552",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8556",
+      "filename": "EXMEX_8556",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8557",
+      "filename": "EXMEX_8557",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8558",
+      "filename": "EXMEX_8558",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8559",
+      "filename": "EXMEX_8559",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8562",
+      "filename": "EXMEX_8562",
+      "alt": "",
+      "sets": [
+        "day1"
+      ]
+    },
+    {
+      "id": "EXMEX_8573",
+      "filename": "EXMEX_8573",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8575",
+      "filename": "EXMEX_8575",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8576",
+      "filename": "EXMEX_8576",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8578",
+      "filename": "EXMEX_8578",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8582",
+      "filename": "EXMEX_8582",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8586",
+      "filename": "EXMEX_8586",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8587",
+      "filename": "EXMEX_8587",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8590",
+      "filename": "EXMEX_8590",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8591",
+      "filename": "EXMEX_8591",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8592",
+      "filename": "EXMEX_8592",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8594",
+      "filename": "EXMEX_8594",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8597",
+      "filename": "EXMEX_8597",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8600",
+      "filename": "EXMEX_8600",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8601",
+      "filename": "EXMEX_8601",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8602",
+      "filename": "EXMEX_8602",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8603",
+      "filename": "EXMEX_8603",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8604",
+      "filename": "EXMEX_8604",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8606",
+      "filename": "EXMEX_8606",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8607",
+      "filename": "EXMEX_8607",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8614",
+      "filename": "EXMEX_8614",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8616",
+      "filename": "EXMEX_8616",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8619",
+      "filename": "EXMEX_8619",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8622",
+      "filename": "EXMEX_8622",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8626",
+      "filename": "EXMEX_8626",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8631",
+      "filename": "EXMEX_8631",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8637",
+      "filename": "EXMEX_8637",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8640",
+      "filename": "EXMEX_8640",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8641",
+      "filename": "EXMEX_8641",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8647",
+      "filename": "EXMEX_8647",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8648",
+      "filename": "EXMEX_8648",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8650",
+      "filename": "EXMEX_8650",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8652",
+      "filename": "EXMEX_8652",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8656",
+      "filename": "EXMEX_8656",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8657",
+      "filename": "EXMEX_8657",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8658",
+      "filename": "EXMEX_8658",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8660",
+      "filename": "EXMEX_8660",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8664",
+      "filename": "EXMEX_8664",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8666",
+      "filename": "EXMEX_8666",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8673",
+      "filename": "EXMEX_8673",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8675",
+      "filename": "EXMEX_8675",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8678",
+      "filename": "EXMEX_8678",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8680",
+      "filename": "EXMEX_8680",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8688",
+      "filename": "EXMEX_8688",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8698",
+      "filename": "EXMEX_8698",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8702",
+      "filename": "EXMEX_8702",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8706",
+      "filename": "EXMEX_8706",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8708",
+      "filename": "EXMEX_8708",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8714",
+      "filename": "EXMEX_8714",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8715",
+      "filename": "EXMEX_8715",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8716",
+      "filename": "EXMEX_8716",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    },
+    {
+      "id": "EXMEX_8717",
+      "filename": "EXMEX_8717",
+      "alt": "",
+      "sets": [
+        "day2"
+      ]
+    }
+  ]
+}
