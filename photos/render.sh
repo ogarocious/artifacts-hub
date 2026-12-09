@@ -74,6 +74,46 @@ render_one() {
   echo "rendered $slug (cover: $(basename "$cover_url"))"
 }
 
+build_admin_index() {
+  local admin_dir="$script_dir/admin"
+  [[ -d "$admin_dir" ]] || return 0
+  # Build the list in a temp file, then publish only the encrypted copy.
+  # The plain list never lands in photos/, so it can't be served.
+  local out
+  out=$(mktemp)
+  local first=1
+  echo "[" > "$out"
+  for dir in "$script_dir"/*/; do
+    local slug
+    slug=$(basename "$dir")
+    [[ "$slug" == _* ]] && continue
+    [[ "$slug" == "admin" ]] && continue
+    local manifest="$dir/manifest.json"
+    [[ -f "$manifest" ]] || continue
+    [[ $first -eq 1 ]] || echo "," >> "$out"
+    first=0
+    jq --arg slug "$slug" '{
+      slug: $slug,
+      title: (.title // ""),
+      subtitle: (.subtitle // ""),
+      date: (.date // ""),
+      cloud_name: (.cloud_name // ""),
+      folder: (.folder // ""),
+      cover: (.cover // (.photos[0].id // "")),
+      photo_count: (.photos | length),
+      set_count: ((.sets // []) | length)
+    }' "$manifest" >> "$out"
+  done
+  echo "]" >> "$out"
+  rm -f "$admin_dir/galleries.json"
+  if node "$script_dir/../tools/encrypt-json.cjs" "$out" "$admin_dir/galleries.enc.json"; then
+    echo "built admin/galleries.enc.json (encrypted)"
+  else
+    echo "skipped admin index: set the admin password first (see tools/encrypt-json.cjs)" >&2
+  fi
+  rm -f "$out"
+}
+
 if [[ $# -eq 1 ]]; then
   render_one "$1"
 else
@@ -81,6 +121,9 @@ else
     slug=$(basename "$dir")
     # skip underscore-prefixed meta folders and the root assets
     [[ "$slug" == _* ]] && continue
+    [[ "$slug" == "admin" ]] && continue
     render_one "$slug"
   done
 fi
+
+build_admin_index

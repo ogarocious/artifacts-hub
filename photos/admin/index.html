@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin · Photos</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#1f1b15" />
+
+<link rel="icon" href="/_shared/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+<style>
+  :root {
+    --espresso-950:#0a0705; --espresso-900:#0f0b08; --espresso-800:#1a1410;
+    --espresso-700:#1f1b15; --espresso-600:#312d23; --espresso-500:#4a4335;
+    --ivory-50:#f5eee0; --ivory-100:#e2dac9; --ivory-200:#b5ae9f; --ivory-300:#8f8878;
+    --terracotta:#d4552b; --terracotta-dim:#b8481f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--espresso-900);color:var(--ivory-50);font-family:'Rubik',system-ui,sans-serif;min-height:100%}
+  body{background:linear-gradient(180deg,var(--espresso-950) 0%,var(--espresso-900) 100%);min-height:100vh;min-height:100svh;padding:3rem 1.5rem}
+
+  .wrap{max-width:920px;margin:0 auto}
+
+  .gate{max-width:360px;margin:5rem auto 0;text-align:center}
+  .gate .logo{display:block;width:auto;height:72px;margin:0 auto 2rem;opacity:0.9}
+  .gate h1{font-size:1.5rem;font-weight:500;letter-spacing:-0.01em;margin-bottom:0.25rem}
+  .gate .sub{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ivory-300);margin-bottom:2rem}
+  .gate form{display:flex;flex-direction:column;gap:0.75rem}
+  .gate input{font-family:'Rubik',system-ui,sans-serif;font-size:1rem;background:var(--espresso-800);border:1px solid var(--espresso-600);color:var(--ivory-50);padding:0.85rem 1rem;border-radius:4px;outline:none;transition:border-color 0.15s}
+  .gate input:focus{border-color:var(--terracotta)}
+  .gate button{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;background:var(--terracotta);color:var(--ivory-50);border:none;padding:0.85rem 2rem;border-radius:4px;cursor:pointer;transition:background 0.15s}
+  .gate button:hover{background:var(--terracotta-dim)}
+  .gate .err{color:var(--terracotta);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;min-height:1rem;margin-top:0.25rem}
+
+  .shell{display:none}
+  .shell.on{display:block}
+
+  header.bar{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--espresso-600)}
+  header.bar h1{font-size:1.75rem;font-weight:600;letter-spacing:-0.02em}
+  header.bar .meta{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ivory-300)}
+  header.bar .meta a{color:var(--ivory-200);text-decoration:none;margin-left:1rem;cursor:pointer}
+  header.bar .meta a:hover{color:var(--terracotta)}
+
+  .list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+  .gallery{display:block;background:var(--espresso-800);border:1px solid var(--espresso-600);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color 0.15s,transform 0.15s}
+  .gallery:hover{border-color:var(--terracotta);transform:translateY(-1px)}
+  .gallery .cover{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--espresso-600) 0%,var(--espresso-800) 100%);overflow:hidden}
+  .gallery .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .gallery .cover .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.72rem;color:var(--ivory-300);letter-spacing:0.15em;text-transform:uppercase}
+  .gallery .chips{position:absolute;top:0.75rem;left:0.75rem;display:flex;gap:0.35rem}
+  .gallery .chip{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.3rem 0.55rem;border-radius:2px;font-weight:500}
+  .gallery .chip.dark{background:rgba(10,7,5,0.7);color:var(--ivory-100)}
+  .gallery .chip.accent{background:rgba(212,85,43,0.9);color:var(--ivory-50)}
+  .gallery .body{padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .gallery .body h2{font-size:1.05rem;font-weight:500;letter-spacing:-0.01em;margin-bottom:0.35rem}
+  .gallery .body .meta{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ivory-300);font-weight:500}
+  .gallery .open{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ivory-300);font-weight:500;white-space:nowrap}
+  .gallery:hover .open{color:var(--terracotta)}
+
+  .empty{text-align:center;color:var(--ivory-300);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;padding:4rem 0}
+
+  @media (max-width:760px){
+    .list{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{padding:2rem 1rem}
+    header.bar{flex-direction:column;align-items:flex-start;gap:0.5rem}
+    .gallery .body{flex-direction:column;align-items:flex-start;gap:0.5rem;padding:0.85rem 1rem}
+    .gallery .open{align-self:flex-end}
+  }
+</style>
+</head>
+<body>
+
+<!-- password gate -->
+<div class="gate" id="gate">
+  <img class="logo" src="/_shared/omedia-logo.png" alt="Ogarocious Media" />
+  <h1>Photos Admin</h1>
+  <div class="sub">Private · Charles only</div>
+  <form id="gate-form">
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus />
+    <button type="submit">Unlock</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+
+<!-- admin shell -->
+<div class="shell" id="shell">
+  <div class="wrap">
+    <header class="bar">
+      <h1>Galleries</h1>
+      <div class="meta">
+        <span id="count"></span>
+        <a id="lock">Lock</a>
+      </div>
+    </header>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+
+<script>
+  // The gallery list ships encrypted (galleries.enc.json, built by render.sh with
+  // tools/encrypt-json.cjs). The password never appears in this page: it derives
+  // the AES key, and a wrong password simply fails to decrypt.
+  const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  let encCache = null;
+  const loadEnc = async () => {
+    if(encCache) return encCache;
+    const res = await fetch('./galleries.enc.json', { cache: 'no-store' });
+    if(!res.ok) throw new Error('missing');
+    return (encCache = await res.json());
+  };
+  const deriveKey = async (pw, enc) => {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(enc.salt), iterations: enc.iter, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+  };
+  const decryptList = async (key, enc) => {
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  };
+
+  const fmtDate = (iso) => {
+    if(!iso) return '';
+    const parts = iso.split('-').map(Number);
+    if(parts.length === 2){
+      const [y, m] = parts;
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return `${months[m-1]} ${y}`;
+    }
+    if(parts.length === 3){
+      const [y, m, d] = parts;
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return `${months[m-1]} ${d}, ${y}`;
+    }
+    return iso;
+  };
+
+  const cloudinaryCover = (cloud, folder, cover) => {
+    if(!cover || !cloud) return null;
+    const path = folder ? `${folder}/${cover}` : cover;
+    return `https://res.cloudinary.com/${cloud}/image/upload/c_fill,g_auto,w_1280,h_720,f_auto,q_auto/${path}`;
+  };
+
+  const renderList = async (data) => {
+    const list = document.getElementById('list');
+    const count = document.getElementById('count');
+    count.textContent = `${data.length} galler${data.length === 1 ? 'y' : 'ies'}`;
+    if(!data.length){
+      list.innerHTML = '<div class="empty">No galleries yet. Scaffold one with the template.</div>';
+      return;
+    }
+    list.innerHTML = data.map(g => {
+      const cover = cloudinaryCover(g.cloud_name, g.folder, g.cover);
+      const pcount = g.photo_count || 0;
+      const date = fmtDate(g.date);
+      const sets = g.set_count || 0;
+      const url = `/${g.slug}/`;
+      return `
+        <a class="gallery" href="${url}" target="_blank" rel="noopener">
+          <div class="cover">
+            ${cover ? `<img loading="lazy" src="${cover}" alt="" onerror="this.parentElement.querySelector('.pl').style.display='flex'; this.style.display='none'" />` : ''}
+            <div class="pl" style="${cover ? 'display:none' : ''}">${g.slug}</div>
+            <div class="chips">
+              ${sets ? `<span class="chip dark">${sets} sets</span>` : ''}
+              <span class="chip accent">${pcount}</span>
+            </div>
+          </div>
+          <div class="body">
+            <div>
+              <h2>${g.title || g.slug}</h2>
+              <div class="meta">${date ? date + ' · ' : ''}${g.slug}</div>
+            </div>
+            <div class="open">Open →</div>
+          </div>
+        </a>
+      `;
+    }).join('');
+  };
+
+  const unlock = (data) => {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('shell').classList.add('on');
+    renderList(data);
+  };
+
+  const lock = () => {
+    sessionStorage.removeItem('photos-admin-key');
+    location.reload();
+  };
+
+  // Stay unlocked for this tab only: keep the derived key (not the password) in sessionStorage
+  (async () => {
+    const saved = sessionStorage.getItem('photos-admin-key');
+    if(!saved) return;
+    try {
+      const enc = await loadEnc();
+      const key = await crypto.subtle.importKey('raw', b64(saved), 'AES-GCM', false, ['decrypt']);
+      unlock(await decryptList(key, enc));
+    } catch(_) { sessionStorage.removeItem('photos-admin-key'); }
+  })();
+
+  document.getElementById('gate-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw = document.getElementById('pw').value;
+    const err = document.getElementById('err');
+    err.textContent = '';
+    let enc;
+    try { enc = await loadEnc(); }
+    catch(_) { err.textContent = 'Admin list not built yet.'; return; }
+    try {
+      const key = await deriveKey(pw, enc);
+      const data = await decryptList(key, enc);
+      sessionStorage.setItem('photos-admin-key', toB64(await crypto.subtle.exportKey('raw', key)));
+      unlock(data);
+    } catch(_) {
+      err.textContent = 'Nope.';
+      document.getElementById('pw').value = '';
+    }
+  });
+
+  document.getElementById('lock').addEventListener('click', lock);
+</script>
+
+</body>
+</html>
