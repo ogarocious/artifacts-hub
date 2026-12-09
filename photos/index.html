@@ -3,39 +3,59 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Photos · Ogarocious</title>
-<meta name="description" content="Client photo galleries by Charles Ogar." />
+<title>Ogarocious Media · Photos</title>
+<meta name="description" content="Event and conference photography by Charles Ogar." />
 <link rel="canonical" href="https://photos.ogarocious.com/" />
-<meta name="theme-color" content="#1f1b15" />
+<meta name="theme-color" content="#0f0b08" />
 <meta name="robots" content="noindex" />
-
 <link rel="icon" href="/_shared/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png" />
-
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet" />
 <style>
-  :root {
-    --espresso-950:#0a0705; --espresso-900:#0f0b08; --espresso-800:#1a1410;
-    --espresso-700:#1f1b15; --espresso-600:#312d23;
-    --ivory-50:#f5eee0; --ivory-200:#b5ae9f; --ivory-300:#8f8878;
-    --terracotta:#d4552b;
-  }
+  :root{--e950:#0a0705;--e900:#0f0b08;--e800:#1a1410;--i50:#f5eee0;--i200:#b5ae9f}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--espresso-900);color:var(--ivory-50);font-family:'Rubik',system-ui,sans-serif;min-height:100%}
-  body{background:linear-gradient(180deg,var(--espresso-950) 0%,var(--espresso-900) 100%);padding:4rem 1.5rem}
-  .wrap{max-width:720px;margin:0 auto}
-  h1{font-size:2.25rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:0.5rem}
-  .sub{color:var(--ivory-200);font-size:1rem;margin-bottom:3rem}
-  .note{color:var(--ivory-300);font-size:0.9rem;line-height:1.6;background:var(--espresso-800);border:1px solid var(--espresso-600);padding:1.25rem;border-radius:6px}
-  a{color:var(--terracotta)}
+  html,body{height:100%;background:var(--e900);color:var(--i50);font-family:'Bricolage Grotesque',system-ui,sans-serif}
+  .stage{position:fixed;inset:0;overflow:hidden}
+  .mosaic{position:absolute;inset:-24px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px;filter:saturate(.9);transform:scale(1.04)}
+  .mosaic img{width:100%;height:100%;object-fit:cover;display:block;background:var(--e800)}
+  .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,7,5,.55),rgba(10,7,5,.9))}
+  main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;text-align:center;padding:3rem 1.5rem}
+  .face{width:120px;height:120px;border-radius:50%;overflow:hidden;border:2px solid rgba(245,238,224,.5);box-shadow:0 8px 30px rgba(10,7,5,.5)}
+  .face img{width:100%;height:100%;display:block}
+  h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.75rem,8vw,4.5rem);line-height:1;text-transform:uppercase;text-shadow:0 0 8px rgba(10,7,5,.55),0 4px 20px rgba(10,7,5,.8),0 0 60px rgba(10,7,5,.85)}
+  p{font-size:1.15rem;opacity:.9;text-shadow:0 2px 12px rgba(10,7,5,.9);max-width:32ch;line-height:1.45}
+  .btn{font-size:1.05rem;font-weight:500;color:var(--i50);text-decoration:none;padding:1rem 2.4rem;border-radius:999px;background:rgba(245,238,224,.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(245,238,224,.35);box-shadow:0 8px 30px rgba(10,7,5,.35);transition:all .2s}
+  .btn:hover{background:rgba(245,238,224,.26);border-color:rgba(245,238,224,.6)}
+  .note{font-size:.85rem;color:var(--i200);text-shadow:0 1px 8px rgba(10,7,5,.9)}
+  @media (max-width:640px){.mosaic{grid-template-columns:repeat(2,1fr)}.mosaic img:nth-child(n+9){display:none}.face{width:104px;height:104px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Photos</h1>
-  <p class="sub">Client galleries by Charles Ogar.</p>
-  <div class="note">
-    Galleries are private. If you're expecting one, use the direct link you were sent.
+<div class="stage" aria-hidden="true">
+  <div class="mosaic">
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/exmex-2026/EXMEX_8487_nochairs" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/rbq-2026/RBQ_0055" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/comto-golf-2026/COMTO_Cover_Recap" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/rbq-2026/RBQ_9930" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/exmex-2026/EXMEX_8513" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/rbq-2026/RBQ_0020" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/exmex-2026/EXMEX_8444" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/rbq-2026/RBQ_0053" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/comto-golf-2026/COMTO_Cover_Winners" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/exmex-2026/EXMEX_8558" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/rbq-2026/RBQ_0070" alt="" loading="eager" />
+    <img src="https://res.cloudinary.com/dcgtlbcof/image/upload/c_fill,w_400,h_300,q_auto:low,f_auto,e_blur:300/photos/exmex-2026/EXMEX_8459" alt="" loading="eager" />
   </div>
+  <div class="shade"></div>
 </div>
+<main>
+  <div class="face"><img src="/_shared/charles-headshot.jpg" alt="Charles Ogar" /></div>
+  <h1>Ogarocious Media</h1>
+  <p>Event and conference photography by Charles Ogar.</p>
+  <a class="btn" href="mailto:charles@ogarocious.com?subject=Booking%20a%20shoot">Book a shoot</a>
+  <span class="note">Expecting a gallery? Use the direct link you were sent.</span>
+</main>
 </body>
 </html>
