@@ -7,8 +7,24 @@
   "cloud_name": "dcgtlbcof",
   "folder": "photos/rbq-2026",
   "cover": "RBQ_0055",
-  "sets": [],
+  "sets": [
+    {
+      "key": "reels",
+      "label": "▶ Reels"
+    }
+  ],
   "photos": [
+    {
+      "id": "RBQ_Reel_Recap",
+      "filename": "RBQ_Reel_Recap",
+      "type": "video",
+      "poster": "RBQ_Reel_Recap_Poster",
+      "label": "Recap Reel",
+      "alt": "RBQ 2026 recap reel",
+      "sets": [
+        "reels"
+      ]
+    },
     {
       "id": "RBQ_9916",
       "filename": "RBQ_9916",
