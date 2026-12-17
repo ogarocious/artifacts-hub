@@ -239,6 +239,13 @@
     cancel.addEventListener('click', close);
     modal.addEventListener('click', function(e){ if(e.target === modal) close(); });
 
+    // Auto-open when arriving via photos.ogarocious.com/#book (or ?book).
+    function maybeAutoOpen(){
+      if(window.location.hash === '#book' || /[?&]book(=|&|$)/.test(window.location.search)) open();
+    }
+    maybeAutoOpen();
+    window.addEventListener('hashchange', maybeAutoOpen);
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
       statusEl.className = 'status';
