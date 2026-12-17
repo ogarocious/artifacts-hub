@@ -27,10 +27,40 @@
   .face{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default}
   h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.75rem,8vw,4.5rem);line-height:1;text-transform:uppercase;text-shadow:0 0 8px rgba(10,7,5,.55),0 4px 20px rgba(10,7,5,.8),0 0 60px rgba(10,7,5,.85)}
   p{font-size:1.15rem;opacity:.9;text-shadow:0 2px 12px rgba(10,7,5,.9);max-width:32ch;line-height:1.45}
-  .btn{font-size:1.05rem;font-weight:500;color:var(--i50);text-decoration:none;padding:1rem 2.4rem;border-radius:999px;background:rgba(245,238,224,.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(245,238,224,.35);box-shadow:0 8px 30px rgba(10,7,5,.35);transition:all .2s}
+  .btn{font-size:1.05rem;font-weight:500;color:var(--i50);text-decoration:none;padding:1rem 2.4rem;border-radius:999px;background:rgba(245,238,224,.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(245,238,224,.35);box-shadow:0 8px 30px rgba(10,7,5,.35);transition:all .2s;cursor:pointer;font-family:inherit}
   .btn:hover{background:rgba(245,238,224,.26);border-color:rgba(245,238,224,.6)}
   .note{font-size:.85rem;color:var(--i200);text-shadow:0 1px 8px rgba(10,7,5,.9)}
-  @media (max-width:640px){.mosaic{grid-template-columns:repeat(2,1fr)}.mosaic img:nth-child(n+9){display:none}.face{width:104px;height:104px}}
+  /* Modal */
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:1.5rem;background:rgba(10,7,5,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .modal.open{display:flex}
+  .sheet{width:100%;max-width:520px;max-height:calc(100vh - 3rem);overflow:auto;background:var(--e800);border:1px solid rgba(245,238,224,.14);border-radius:14px;padding:1.75rem;box-shadow:0 20px 60px rgba(10,7,5,.6);text-align:left}
+  .sheet h2{font-family:'Anton',sans-serif;font-weight:400;font-size:1.65rem;line-height:1;text-transform:uppercase;margin-bottom:.35rem}
+  .sheet .sub{font-size:.9rem;color:var(--i200);margin-bottom:1.25rem}
+  .sheet label{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--i200);margin:.85rem 0 .3rem}
+  .sheet input,.sheet select,.sheet textarea{width:100%;background:var(--e900);color:var(--i50);border:1px solid rgba(245,238,224,.18);border-radius:8px;padding:.7rem .85rem;font:inherit;font-size:.95rem;color-scheme:dark}
+  .sheet input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.85) opacity(.7);cursor:pointer}
+  .sheet input:focus,.sheet select:focus,.sheet textarea:focus{outline:none;border-color:rgba(245,238,224,.5)}
+  .sheet textarea{resize:vertical;min-height:84px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .hp{position:absolute;left:-9999px;top:-9999px}
+  .actions{display:flex;gap:.6rem;margin-top:1.4rem;justify-content:flex-end}
+  .btn-ghost{background:transparent;color:var(--i200);border:1px solid rgba(245,238,224,.2);padding:.7rem 1.15rem;border-radius:999px;cursor:pointer;font:inherit}
+  .btn-primary{background:var(--i50);color:var(--e900);border:none;padding:.75rem 1.4rem;border-radius:999px;cursor:pointer;font:inherit;font-weight:500;transition:background .2s,color .2s}
+  .btn-primary:disabled{opacity:.6;cursor:default}
+  .btn-primary.sent{background:#a7d9a0;color:var(--e950);opacity:1}
+  /* Toast */
+  .toast{position:fixed;right:1.25rem;top:1.25rem;z-index:60;max-width:360px;background:var(--e800);color:var(--i50);border:1px solid rgba(167,217,160,.4);border-left:3px solid #a7d9a0;border-radius:10px;padding:.9rem 1.1rem;font-size:.9rem;line-height:1.4;box-shadow:0 10px 30px rgba(10,7,5,.5);opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
+  .toast .t-title{font-weight:500;margin-bottom:.15rem}
+  .toast .t-close{position:absolute;top:.4rem;right:.5rem;background:none;border:none;color:var(--i200);cursor:pointer;font-size:1.1rem;line-height:1;padding:.15rem .3rem}
+  .toast .t-close:hover{color:var(--i50)}
+  @media (max-width:640px){.toast{left:1rem;right:1rem;max-width:none;top:1rem}}
+  .status{margin-top:1rem;font-size:.9rem;color:var(--i200)}
+  .status.err{color:#ffb4a2}
+  .status.ok{color:#a7d9a0}
+  .status .inline-btn{background:none;border:none;padding:0;margin:0 .35rem;color:var(--i50);text-decoration:underline;cursor:pointer;font:inherit}
+  .status .inline-btn:hover{color:#fff}
+  @media (max-width:640px){.mosaic{grid-template-columns:repeat(2,1fr)}.mosaic img:nth-child(n+9){display:none}.face{width:104px;height:104px}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -55,9 +85,67 @@
   <div class="face"><img src="/_shared/charles-headshot.jpg" alt="Charles Ogar" /></div>
   <h1>Ogarocious Media</h1>
   <p>Event and conference photography by Charles Ogar.</p>
-  <a class="btn" href="mailto:charles@ogarocious.com?subject=Booking%20a%20shoot">Book a shoot</a>
+  <button class="btn" id="bookBtn" type="button">Book a shoot</button>
   <span class="note">Expecting a gallery? Use the direct link you were sent.</span>
 </main>
+<div class="modal" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+  <form class="sheet" id="bookForm" novalidate>
+    <h2 id="bookTitle">Book a shoot</h2>
+    <div class="sub">A few details and I'll follow up within a day.</div>
+    <label for="f-name">Your name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required />
+    <div class="row">
+      <div>
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required />
+      </div>
+      <div>
+        <label for="f-phone">Phone (optional)</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" />
+      </div>
+    </div>
+    <label for="f-type">Shoot type</label>
+    <select id="f-type" name="shoot_type" required>
+      <option value="">Pick one…</option>
+      <option>Event</option>
+      <option>Conference</option>
+      <option>Portrait</option>
+      <option>Dance</option>
+      <option>Other</option>
+    </select>
+    <div class="row">
+      <div>
+        <label for="f-date">Event date (optional)</label>
+        <input id="f-date" name="event_date" type="date" />
+      </div>
+      <div>
+        <label for="f-location">Location</label>
+        <input id="f-location" name="location" type="text" placeholder="Austin, TX" maxlength="120" />
+      </div>
+    </div>
+    <label for="f-budget">Budget</label>
+    <select id="f-budget" name="budget" required>
+      <option value="">Pick a range…</option>
+      <option value="under $500">Under $500</option>
+      <option value="from $500 to $1500">$500 to $1,500</option>
+      <option value="from $1500 to $5000">$1,500 to $5,000</option>
+      <option value="$5000+">$5,000+</option>
+    </select>
+    <label for="f-msg">What's the shoot about?</label>
+    <textarea id="f-msg" name="message" placeholder="Date, headcount, vibe, deliverables, deadline." maxlength="2000" required></textarea>
+    <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="bookCancel">Cancel</button>
+      <button type="submit" class="btn-primary" id="bookSubmit">Send</button>
+    </div>
+    <div class="status" id="bookStatus" role="status" aria-live="polite"></div>
+  </form>
+</div>
+<div class="toast" id="bookToast" role="status" aria-live="polite">
+  <button class="t-close" type="button" id="toastClose" aria-label="Dismiss">&times;</button>
+  <div class="t-title">Request sent</div>
+  <div class="t-body" id="toastBody">I&rsquo;ll reply soon.</div>
+</div>
 <script>
   // Hidden shortcut: tap or click the headshot three times quickly to open the admin page.
   (function(){
@@ -68,6 +156,178 @@
       taps = taps.filter(function(t){ return now - t < 700; });
       taps.push(now);
       if(taps.length >= 3){ location.href = '/admin/'; }
+    });
+  })();
+
+  // Book a shoot modal → n8n webhook → Leads Inbox
+  (function(){
+    var WEBHOOK = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? 'http://127.0.0.1:8787/webhook/leads-inbox'
+      : 'https://ogarocious.app.n8n.cloud/webhook/leads-inbox';
+    var btn = document.getElementById('bookBtn');
+    var modal = document.getElementById('bookModal');
+    var form = document.getElementById('bookForm');
+    var cancel = document.getElementById('bookCancel');
+    var submit = document.getElementById('bookSubmit');
+    var statusEl = document.getElementById('bookStatus');
+    var emailEl = document.getElementById('f-email');
+    var toastEl = document.getElementById('bookToast');
+    var toastBody = document.getElementById('toastBody');
+    var toastClose = document.getElementById('toastClose');
+    var openedAt = 0;
+    var typoOverride = false;
+    var toastHideTimer = null;
+
+    function showToast(msg){
+      toastBody.textContent = msg;
+      toastEl.classList.add('show');
+      if(toastHideTimer) clearTimeout(toastHideTimer);
+      toastHideTimer = setTimeout(hideToast, 5000);
+    }
+    function hideToast(){
+      toastEl.classList.remove('show');
+      if(toastHideTimer){ clearTimeout(toastHideTimer); toastHideTimer = null; }
+    }
+    toastClose.addEventListener('click', hideToast);
+
+    // Common typos of the top ~15 consumer email domains. Keys are typo, values are correction.
+    var TYPOS = {
+      'gmai.com':'gmail.com','gmial.com':'gmail.com','gmil.com':'gmail.com','gnail.com':'gmail.com','gmal.com':'gmail.com','gmaill.com':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmail.con':'gmail.com','gmailcom':'gmail.com',
+      'yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahooo.co':'yahoo.com','yaoo.com':'yahoo.com','yahoo.co':'yahoo.com','yahoo.cm':'yahoo.com','yahoo.con':'yahoo.com',
+      'hotnail.com':'hotmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmali.com':'hotmail.com','hotmail.co':'hotmail.com','hotmail.cm':'hotmail.com','hotmail.con':'hotmail.com',
+      'outloo.com':'outlook.com','outlok.com':'outlook.com','outlook.co':'outlook.com','outlook.cm':'outlook.com',
+      'iclod.com':'icloud.com','iclould.com':'icloud.com','icloud.co':'icloud.com','icoud.com':'icloud.com','icluod.com':'icloud.com',
+      'aol.co':'aol.com','aool.com':'aol.com',
+      'proton.m':'proton.me','protonmai.com':'protonmail.com','protonmail.co':'protonmail.com',
+      'me.co':'me.com','mac.co':'mac.com',
+      'live.co':'live.com','live.cm':'live.com',
+      'comcast.ne':'comcast.net'
+    };
+
+    function suggestEmail(email){
+      var at = email.lastIndexOf('@');
+      if(at < 0) return null;
+      var domain = email.slice(at+1).toLowerCase();
+      if(TYPOS[domain]){
+        return email.slice(0, at+1) + TYPOS[domain];
+      }
+      return null;
+    }
+
+    function open(){
+      modal.classList.add('open');
+      openedAt = Date.now();
+      submit.disabled = false;
+      submit.textContent = 'Send';
+      submit.classList.remove('sent');
+      statusEl.className = 'status';
+      statusEl.textContent = '';
+      typoOverride = false;
+      setTimeout(function(){ document.getElementById('f-name').focus(); }, 50);
+      document.addEventListener('keydown', onEsc);
+    }
+    function close(){
+      modal.classList.remove('open');
+      document.removeEventListener('keydown', onEsc);
+    }
+    function onEsc(e){ if(e.key === 'Escape') close(); }
+
+    btn.addEventListener('click', open);
+    cancel.addEventListener('click', close);
+    modal.addEventListener('click', function(e){ if(e.target === modal) close(); });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      statusEl.className = 'status';
+      statusEl.textContent = '';
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      var fd = new FormData(form);
+      var name = (fd.get('name') || '').trim();
+      var email = (fd.get('email') || '').trim();
+      var msg = (fd.get('message') || '').trim();
+      if(name.length < 2){
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Please enter your full name.';
+        return;
+      }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Please enter a valid email.';
+        return;
+      }
+      if(!typoOverride){
+        var fix = suggestEmail(email);
+        if(fix){
+          statusEl.className = 'status err';
+          statusEl.innerHTML = '';
+          var ask = document.createElement('span');
+          ask.textContent = 'Did you mean ' + fix + '?';
+          var useBtn = document.createElement('button');
+          useBtn.type = 'button'; useBtn.className = 'inline-btn'; useBtn.textContent = 'Use that';
+          useBtn.addEventListener('click', function(){
+            emailEl.value = fix;
+            typoOverride = false;
+            statusEl.className = 'status'; statusEl.textContent = '';
+          });
+          var sendBtn = document.createElement('button');
+          sendBtn.type = 'button'; sendBtn.className = 'inline-btn'; sendBtn.textContent = 'Send anyway';
+          sendBtn.addEventListener('click', function(){
+            typoOverride = true;
+            form.requestSubmit();
+          });
+          statusEl.appendChild(ask);
+          statusEl.appendChild(useBtn);
+          statusEl.appendChild(sendBtn);
+          return;
+        }
+      }
+      typoOverride = false;
+      if(msg.length < 10){
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Please share a bit more about the shoot (at least 10 characters).';
+        return;
+      }
+      var payload = {
+        name: name,
+        email: email,
+        phone: (fd.get('phone') || '').trim(),
+        type: 'Photo Shoot',
+        source: 'photos.ogarocious.com',
+        shoot_type: fd.get('shoot_type'),
+        event_date: fd.get('event_date') || '',
+        location: (fd.get('location') || '').trim(),
+        budget: fd.get('budget'),
+        message: '[' + fd.get('shoot_type') + '] ' + msg,
+        hp: fd.get('hp') || '',
+        dt: Date.now() - openedAt
+      };
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      fetch(WEBHOOK, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      }).then(function(r){
+        if(!r.ok) throw new Error('bad status ' + r.status);
+        return r.json().catch(function(){ return {}; });
+      }).then(function(){
+        statusEl.className = 'status ok';
+        statusEl.textContent = 'Got it — I’ll reply to ' + email + ' within a day. Wrong email? Resend.';
+        submit.textContent = 'Sent ✓';
+        submit.classList.add('sent');
+        setTimeout(function(){
+          close();
+          showToast('I’ll reply to ' + email + ' soon.');
+        }, 2200);
+      }).catch(function(){
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Something went wrong. Email charles@ogarocious.com and I’ll grab it.';
+        submit.disabled = false;
+        submit.textContent = 'Send';
+      });
     });
   })();
 </script>

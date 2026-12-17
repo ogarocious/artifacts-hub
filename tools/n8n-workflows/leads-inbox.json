@@ -1,0 +1,231 @@
+{
+  "name": "Leads Inbox — Universal Intake + Enrichment",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads-inbox",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://photos.ogarocious.com, https://ogarocious.com, https://kizatx.com, https://learntokiz.io, https://wherecanwedance.com, http://localhost:8766, http://localhost:3000"
+        }
+      },
+      "id": "webhook-leads",
+      "name": "Lead form webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 320],
+      "webhookId": "leads-inbox"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict"},
+          "conditions": [
+            {
+              "id": "honeypot",
+              "leftValue": "={{$json.body.hp || ''}}",
+              "rightValue": "",
+              "operator": {"type": "string", "operation": "notEquals"}
+            },
+            {
+              "id": "too-fast",
+              "leftValue": "={{($json.body.dt || 0)}}",
+              "rightValue": 2000,
+              "operator": {"type": "number", "operation": "lt"}
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "if-spam",
+      "name": "Spam check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"ok\": true, \"spam\": true} }}",
+        "options": {}
+      },
+      "id": "respond-spam",
+      "name": "Silent OK (spam)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict"},
+          "conditions": [
+            {
+              "id": "has-name",
+              "leftValue": "={{ ($json.body.name || '').toString().trim().length }}",
+              "rightValue": 2,
+              "operator": {"type": "number", "operation": "gte"}
+            },
+            {
+              "id": "has-email",
+              "leftValue": "={{ /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(($json.body.email || '').toString().trim()) }}",
+              "rightValue": true,
+              "operator": {"type": "boolean", "operation": "true"}
+            },
+            {
+              "id": "has-message",
+              "leftValue": "={{ ($json.body.message || '').toString().trim().length }}",
+              "rightValue": 10,
+              "operator": {"type": "number", "operation": "gte"}
+            },
+            {
+              "id": "has-type",
+              "leftValue": "={{ ($json.body.type || '').toString().trim().length }}",
+              "rightValue": 1,
+              "operator": {"type": "number", "operation": "gte"}
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-valid",
+      "name": "Validate required fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 460]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseCode": 400,
+        "responseBody": "={{ {\"ok\": false, \"error\": \"missing_required_fields\"} }}",
+        "options": {}
+      },
+      "id": "respond-invalid",
+      "name": "Respond 400 (invalid)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 600]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Enrichment + scoring + template-drafted reply.\n// Pure function. All tuning constants live at the top so Charles can edit without hunting.\n\nconst body = $input.first().json.body || {};\n\n// ---- Tunable constants ----\nconst CALENDAR_LINK = 'https://cal.com/charles-ogar-ivwr9e/photo-shoot-intro-call';\nconst FREE_DOMAINS = new Set(['gmail.com','yahoo.com','hotmail.com','outlook.com','icloud.com','me.com','mac.com','aol.com','proton.me','protonmail.com','live.com','msn.com','ymail.com','rocketmail.com','fastmail.com','pm.me','duck.com','hey.com']);\n\n// Budget fit per shoot type. Free text keyed by shoot_type, keyed to the form's budget enum.\nconst BUDGET_FIT_MATRIX = {\n  Conference: {'under $500':'Below floor','from $500 to $1500':'Below floor','from $1500 to $5000':'In range','$5000+':'Premium'},\n  Event:      {'under $500':'Below floor','from $500 to $1500':'Low tier',   'from $1500 to $5000':'In range','$5000+':'Premium'},\n  Portrait:   {'under $500':'Below floor','from $500 to $1500':'In range',  'from $1500 to $5000':'Premium', '$5000+':'Premium'},\n  Dance:      {'under $500':'Below floor','from $500 to $1500':'In range',  'from $1500 to $5000':'Premium', '$5000+':'Premium'},\n  Other:      {'under $500':'Below floor','from $500 to $1500':'Low tier',   'from $1500 to $5000':'In range','$5000+':'Premium'}\n};\n\nconst TYPE_TEMPLATES = {\n  Conference: {\n    upsells: ['Recap reel','Headshot station'],\n    primary_upsell: 'a 60-90s recap reel for your post-event social and sponsor decks',\n    upsell_note: 'add-on usually runs 20-25% of the shoot fee',\n    coverage: 'full-day coverage of keynote stage, breakout rooms, and candid networking',\n    delivery: 'web-ready gallery within 7 business days, plus a 20-image highlight set in 48 hours so you have something to post same-week'\n  },\n  Event: {\n    upsells: ['Recap reel','Candid book'],\n    primary_upsell: 'a short recap reel for social',\n    upsell_note: 'add-on usually runs 20-25% of the shoot fee',\n    coverage: 'coverage from setup through peak hours, group shots included',\n    delivery: 'web gallery within 7 business days, plus a 48-hour highlight set'\n  },\n  Portrait: {\n    upsells: ['Brand portrait pack','Social cuts'],\n    primary_upsell: 'a 15-image brand pack sized for LinkedIn, square feed, and story formats',\n    upsell_note: 'add-on runs about $300',\n    coverage: 'a focused 60-90 minute session, one or two outfits',\n    delivery: 'the final edited gallery within 5 business days'\n  },\n  Dance: {\n    upsells: ['Social cuts','Rehearsal doc'],\n    primary_upsell: 'a set of 9:16 social cuts from the session video',\n    upsell_note: 'add-on runs about $250',\n    coverage: '90-min session, studio or performance space',\n    delivery: 'the gallery within 7 business days'\n  },\n  Other: {\n    upsells: [],\n    primary_upsell: '',\n    upsell_note: '',\n    coverage: 'a scope we can confirm on the call',\n    delivery: 'a turnaround we will set once the scope is clear'\n  }\n};\n\nconst BUDGET_PHRASE = {\n  'Below floor': 'the range you mentioned is below what I can book this shoot at. Happy to flag alternatives if timing is flexible.',\n  'Low tier':    'the range you mentioned can work for a lighter scope. I will send two options.',\n  'In range':    'the range you mentioned lines up with typical pricing for this kind of shoot.',\n  'Premium':     'the range you mentioned gives us room for the full scope plus the add-on below.',\n  'Unknown':     'happy to walk through package options on the call.'\n};\n\n// ---- Inputs ----\nconst name = (body.name || '').toString().trim();\nconst email = (body.email || '').toString().trim();\nconst phone = (body.phone || '').toString().trim();\nconst type = body.type || 'Other';\nconst source = body.source || 'Other';\nconst shoot_type = body.shoot_type || 'Other';\nconst event_date = body.event_date || '';\nconst location = (body.location || '').toString().trim();\nconst budget = body.budget || 'Not stated';\nconst message = (body.message || '').toString().trim();\n\n// ---- Enrichment ----\n// 1) Budget fit\nconst matrix = BUDGET_FIT_MATRIX[shoot_type] || BUDGET_FIT_MATRIX.Other;\nconst budget_fit = matrix[budget] || 'Unknown';\n\n// 2) Lead time\nlet lead_time = 'No date';\nlet days_out = null;\nif (event_date) {\n  const today = new Date(); today.setUTCHours(0,0,0,0);\n  const ev = new Date(event_date + 'T00:00:00Z');\n  days_out = Math.round((ev - today) / 86400000);\n  if (days_out < 0) lead_time = 'Past date';\n  else if (days_out < 14) lead_time = 'Rush (<14d)';\n  else if (days_out <= 60) lead_time = 'Normal (14-60d)';\n  else lead_time = 'Ample (>60d)';\n}\n\n// 3) Email tier\nconst at = email.lastIndexOf('@');\nlet email_tier = 'Unknown';\nif (at > 0) {\n  const domain = email.slice(at+1).toLowerCase();\n  email_tier = FREE_DOMAINS.has(domain) ? 'Personal' : 'Corporate';\n}\n\n// 4) Calendar — placeholder (wire Google Calendar node later and overwrite)\nconst calendar = event_date ? 'Needs check' : 'No date';\n\n// 5) Upsells\nconst tpl = TYPE_TEMPLATES[shoot_type] || TYPE_TEMPLATES.Other;\nconst upsells = tpl.upsells;\n\n// 6) Score (0-100)\nconst BUDGET_PTS = {'Below floor':5,'Low tier':20,'In range':35,'Premium':40,'Unknown':20};\nconst LEAD_PTS   = {'Past date':0,'Rush (<14d)':8,'Normal (14-60d)':20,'Ample (>60d)':18,'No date':12};\nconst CAL_PTS    = {'Available':15,'Needs check':10,'Conflict':0,'No date':10};\nconst EMAIL_PTS  = {'Corporate':10,'Personal':5,'Unknown':5};\nconst msgLen = message.length;\nconst hasNumbers = /\\d/.test(message);\nconst msgPts = (msgLen >= 100 ? 10 : msgLen >= 50 ? 6 : 2) + (hasNumbers ? 5 : 0);\nconst fit_score = (BUDGET_PTS[budget_fit]||0) + (LEAD_PTS[lead_time]||0) + (CAL_PTS[calendar]||0) + (EMAIL_PTS[email_tier]||0) + msgPts;\n\n// ---- Title ----\nconst title = `${type} · ${name}${event_date ? ' · ' + event_date : ''}`;\n\n// ---- Draft reply (plain text + HTML) ----\nconst firstName = name.split(/\\s+/)[0] || name;\nconst dateLine = event_date ? ` on ${event_date}` : '';\nconst locationLine = location ? ` in ${location}` : '';\nconst leadTimeNote = lead_time === 'Rush (<14d)' ? ' (tight timeline, so if we move it is soon)' : '';\nconst isPassing = budget_fit === 'Below floor';\nconst upsellBlock = (!isPassing && tpl.primary_upsell)\n  ? `\\n\\nWorth considering: ${tpl.primary_upsell}. No pressure, just flagging it. The ${tpl.upsell_note}.`\n  : '';\nconst investmentTail = isPassing\n  ? ''\n  : ' Final number depends on hours on the ground and deliverable count. I can pull together a quote within a day of a short call.';\nconst nextStep = isPassing\n  ? 'If a lighter scope would work, let me know what matters most and I will send one or two options.'\n  : `Next step: want to grab 20 minutes this week to walk through the scope? My calendar: ${CALENDAR_LINK}`;\n\nconst replyText = `Hi ${firstName},\n\nThanks for reaching out about the ${shoot_type.toLowerCase()} shoot${dateLine}${locationLine}. Happy to help.\n\nOn coverage: ${tpl.coverage}${leadTimeNote}.\n\nOn deliverables: ${tpl.delivery}.\n\nOn investment: ${BUDGET_PHRASE[budget_fit] || BUDGET_PHRASE.Unknown}${investmentTail}${upsellBlock}\n\n${nextStep}\n\nThanks in advance,\n-Charles`;\n\nconst replyHtml = replyText.split('\\n').map(line => line ? `<p>${line.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>` : '<p>&nbsp;</p>').join('');\nconst replySubject = `Re: ${shoot_type} shoot${event_date ? ' on ' + event_date : ''}`;\n\nreturn [{ json: {\n  // originals\n  name, email, phone, type, source, shoot_type, event_date, location, budget, message,\n  // computed\n  title, days_out, budget_fit, lead_time, email_tier, calendar, upsells, fit_score,\n  // reply\n  reply_subject: replySubject, reply_text: replyText, reply_html: replyHtml,\n  // raw\n  raw: JSON.stringify(body)\n}}];\n"
+      },
+      "id": "enrich",
+      "name": "Enrich + score + draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 460]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": {"__rl": true, "value": "4317b9ec-a63b-81d2-89f8-ff9e701c275e", "mode": "id"},
+        "title": "={{$json.title}}",
+        "propertiesUi": {
+          "propertyValues": [
+            {"key": "Email|email", "emailValue": "={{$json.email}}"},
+            {"key": "Phone|phone_number", "phoneValue": "={{$json.phone}}"},
+            {"key": "Type|select", "selectValue": "={{$json.type}}"},
+            {"key": "Source|select", "selectValue": "={{$json.source}}"},
+            {"key": "Status|status", "statusValue": "New"},
+            {"key": "Budget Range|select", "selectValue": "={{$json.budget}}"},
+            {"key": "Location|rich_text", "textContent": "={{$json.location}}"},
+            {"key": "Message|rich_text", "textContent": "={{$json.message}}"},
+            {"key": "Raw Payload|rich_text", "textContent": "={{$json.raw}}"},
+            {"key": "Event Date|date", "date": "={{$json.event_date || null}}"},
+            {"key": "Fit Score|number", "numberValue": "={{$json.fit_score}}"},
+            {"key": "Budget Fit|select", "selectValue": "={{$json.budget_fit}}"},
+            {"key": "Lead Time|select", "selectValue": "={{$json.lead_time}}"},
+            {"key": "Calendar|select", "selectValue": "={{$json.calendar}}"},
+            {"key": "Email Tier|select", "selectValue": "={{$json.email_tier}}"},
+            {"key": "Upsells|multi_select", "multiSelectValue": "={{$json.upsells.join(',')}}"}
+          ]
+        },
+        "options": {}
+      },
+      "id": "notion-create",
+      "name": "Create Leads Inbox row",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [1120, 460],
+      "credentials": {"notionApi": {"id": "REPLACE_WITH_NOTION_CRED_ID", "name": "Notion (personal)"}}
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{$('Enrich + score + draft').item.json.reply_subject}}",
+        "emailType": "html",
+        "message": "={{$('Enrich + score + draft').item.json.reply_html}}",
+        "options": {
+          "sendTo": "={{$('Enrich + score + draft').item.json.email}}"
+        }
+      },
+      "id": "gmail-draft",
+      "name": "Create Gmail draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1340, 460],
+      "credentials": {"gmailOAuth2": {"id": "REPLACE_WITH_GMAIL_CRED_ID", "name": "Gmail (charles@ogarocious.com)"}}
+    },
+    {
+      "parameters": {
+        "fromEmail": "charles@ogarocious.com",
+        "toEmail": "charles@ogarocious.com",
+        "subject": "=New lead · score {{$('Enrich + score + draft').item.json.fit_score}} · {{$('Enrich + score + draft').item.json.type}} · {{$('Enrich + score + draft').item.json.name}}",
+        "html": "=<h2>New lead — fit score {{$('Enrich + score + draft').item.json.fit_score}}/100</h2>\n<p><b>Budget fit:</b> {{$('Enrich + score + draft').item.json.budget_fit}}<br>\n<b>Lead time:</b> {{$('Enrich + score + draft').item.json.lead_time}} ({{$('Enrich + score + draft').item.json.days_out}} days)<br>\n<b>Calendar:</b> {{$('Enrich + score + draft').item.json.calendar}}<br>\n<b>Email tier:</b> {{$('Enrich + score + draft').item.json.email_tier}}</p>\n<hr>\n<p><b>Type:</b> {{$('Enrich + score + draft').item.json.type}} / {{$('Enrich + score + draft').item.json.shoot_type}}<br>\n<b>Source:</b> {{$('Enrich + score + draft').item.json.source}}<br>\n<b>Name:</b> {{$('Enrich + score + draft').item.json.name}}<br>\n<b>Email:</b> {{$('Enrich + score + draft').item.json.email}}<br>\n<b>Phone:</b> {{$('Enrich + score + draft').item.json.phone}}<br>\n<b>Event date:</b> {{$('Enrich + score + draft').item.json.event_date}}<br>\n<b>Location:</b> {{$('Enrich + score + draft').item.json.location}}<br>\n<b>Budget:</b> {{$('Enrich + score + draft').item.json.budget}}</p>\n<p><b>Message:</b><br>{{$('Enrich + score + draft').item.json.message}}</p>\n<hr>\n<p><b>Upsells to consider:</b> {{$('Enrich + score + draft').item.json.upsells.join(', ')}}</p>\n<p><a href=\"https://app.notion.com/p/4317b9eca63b81d289f8ff9e701c275e\">Open Leads Inbox</a> — draft reply waiting in Gmail.</p>",
+        "options": {}
+      },
+      "id": "email-notify",
+      "name": "Email Charles",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1560, 460],
+      "credentials": {"smtp": {"id": "REPLACE_WITH_SMTP_CRED_ID", "name": "SMTP (iCloud or similar)"}}
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"ok\": true, \"score\": $('Enrich + score + draft').item.json.fit_score} }}",
+        "options": {}
+      },
+      "id": "respond-ok",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1780, 460]
+    }
+  ],
+  "connections": {
+    "Lead form webhook": {"main": [[{"node": "Spam check", "type": "main", "index": 0}]]},
+    "Spam check": {
+      "main": [
+        [{"node": "Silent OK (spam)", "type": "main", "index": 0}],
+        [{"node": "Validate required fields", "type": "main", "index": 0}]
+      ]
+    },
+    "Validate required fields": {
+      "main": [
+        [{"node": "Enrich + score + draft", "type": "main", "index": 0}],
+        [{"node": "Respond 400 (invalid)", "type": "main", "index": 0}]
+      ]
+    },
+    "Enrich + score + draft": {"main": [[{"node": "Create Leads Inbox row", "type": "main", "index": 0}]]},
+    "Create Leads Inbox row": {"main": [[{"node": "Create Gmail draft", "type": "main", "index": 0}]]},
+    "Create Gmail draft": {"main": [[{"node": "Email Charles", "type": "main", "index": 0}]]},
+    "Email Charles": {"main": [[{"node": "Respond OK", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "versionId": "",
+  "meta": {
+    "description": "Public form → spam check → validation → enrichment (budget fit, lead time, email tier, upsells, 0-100 score) → Notion Leads Inbox row → Gmail draft reply (per-shoot-type template) → notify Charles. Replace three credential placeholders in n8n before activating."
+  }
+}
