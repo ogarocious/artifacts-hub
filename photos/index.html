@@ -56,8 +56,11 @@
   .toast .t-close:hover{color:var(--i50)}
   @media (max-width:640px){.toast{left:1rem;right:1rem;max-width:none;top:1rem}}
   .status{margin-top:1rem;font-size:.9rem;color:var(--i200)}
-  .status.err{color:#ffb4a2}
-  .status.ok{color:#a7d9a0}
+  .status.err,.status.ok{display:flex;gap:.6rem;align-items:flex-start;padding:.7rem .85rem;border-radius:10px;border:1px solid transparent}
+  .status.err{color:#ffb4a2;background:rgba(216,90,48,.09);border-color:rgba(216,90,48,.28);border-left:3px solid #d85a30}
+  .status.ok{color:#a7d9a0;background:rgba(74,146,89,.09);border-color:rgba(74,146,89,.28);border-left:3px solid #4a9259}
+  .status .status-ico{flex:0 0 auto;margin-top:.1rem;opacity:.9}
+  .status .status-body{flex:1 1 auto;min-width:0}
   .status .inline-btn{background:none;border:none;padding:0;margin:0 .35rem;color:var(--i50);text-decoration:underline;cursor:pointer;font:inherit}
   .status .inline-btn:hover{color:#fff}
   @media (max-width:640px){.mosaic{grid-template-columns:repeat(2,1fr)}.mosaic img:nth-child(n+9){display:none}.face{width:104px;height:104px}.row{grid-template-columns:1fr}}
@@ -324,7 +327,7 @@
         }, 2200);
       }).catch(function(){
         statusEl.className = 'status err';
-        statusEl.textContent = 'Something went wrong. Email charles@ogarocious.com and I’ll grab it.';
+        statusEl.innerHTML = '<svg class="status-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="status-body">Something went wrong. Email <a href="mailto:charles@ogarocious.com" style="color:inherit;text-decoration:underline">charles@ogarocious.com</a> and I&rsquo;ll follow up within a day.</span>';
         submit.disabled = false;
         submit.textContent = 'Send';
       });
