@@ -1,0 +1,287 @@
+{
+  "title": "SXSW AI & Innovation VIP Forum",
+  "subtitle": "Shokworks and Austin AI Lab",
+  "description": "A backyard VIP forum during SXSW 2025: founders, live music and a grill going all night.",
+  "date": "2025-03-11",
+  "slug": "sxsw-ai-forum-2025",
+  "cloud_name": "dcgtlbcof",
+  "folder": "photos/sxsw-ai-forum-2025",
+  "cover": "SXSW25_AIForum_23",
+  "sets": [
+    {
+      "key": "reels",
+      "label": "▶ Reels"
+    }
+  ],
+  "photos": [
+    {
+      "id": "SXSW25_AIForum_Reel_Recap",
+      "filename": "SXSW25_AIForum_Reel_Recap",
+      "type": "video",
+      "poster": "SXSW25_AIForum_Reel_Recap_Poster",
+      "label": "Recap Reel",
+      "alt": "SXSW AI and Innovation VIP Forum recap reel",
+      "sets": [
+        "reels"
+      ]
+    },
+    {
+      "id": "SXSW25_AIForum_01",
+      "filename": "SXSW25_AIForum_01",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_02",
+      "filename": "SXSW25_AIForum_02",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_03",
+      "filename": "SXSW25_AIForum_03",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_04",
+      "filename": "SXSW25_AIForum_04",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_05",
+      "filename": "SXSW25_AIForum_05",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_06",
+      "filename": "SXSW25_AIForum_06",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_07",
+      "filename": "SXSW25_AIForum_07",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_08",
+      "filename": "SXSW25_AIForum_08",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_09",
+      "filename": "SXSW25_AIForum_09",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_10",
+      "filename": "SXSW25_AIForum_10",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_11",
+      "filename": "SXSW25_AIForum_11",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_12",
+      "filename": "SXSW25_AIForum_12",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_13",
+      "filename": "SXSW25_AIForum_13",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_14",
+      "filename": "SXSW25_AIForum_14",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_15",
+      "filename": "SXSW25_AIForum_15",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_16",
+      "filename": "SXSW25_AIForum_16",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_17",
+      "filename": "SXSW25_AIForum_17",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_18",
+      "filename": "SXSW25_AIForum_18",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_19",
+      "filename": "SXSW25_AIForum_19",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_20",
+      "filename": "SXSW25_AIForum_20",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_21",
+      "filename": "SXSW25_AIForum_21",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_22",
+      "filename": "SXSW25_AIForum_22",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_23",
+      "filename": "SXSW25_AIForum_23",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_24",
+      "filename": "SXSW25_AIForum_24",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_25",
+      "filename": "SXSW25_AIForum_25",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_26",
+      "filename": "SXSW25_AIForum_26",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_27",
+      "filename": "SXSW25_AIForum_27",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_28",
+      "filename": "SXSW25_AIForum_28",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_29",
+      "filename": "SXSW25_AIForum_29",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_30",
+      "filename": "SXSW25_AIForum_30",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_33",
+      "filename": "SXSW25_AIForum_33",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_34",
+      "filename": "SXSW25_AIForum_34",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_35",
+      "filename": "SXSW25_AIForum_35",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_36",
+      "filename": "SXSW25_AIForum_36",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_37",
+      "filename": "SXSW25_AIForum_37",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_38",
+      "filename": "SXSW25_AIForum_38",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_39",
+      "filename": "SXSW25_AIForum_39",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_40",
+      "filename": "SXSW25_AIForum_40",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_41",
+      "filename": "SXSW25_AIForum_41",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_42",
+      "filename": "SXSW25_AIForum_42",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_43",
+      "filename": "SXSW25_AIForum_43",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_44",
+      "filename": "SXSW25_AIForum_44",
+      "alt": "",
+      "sets": []
+    },
+    {
+      "id": "SXSW25_AIForum_45",
+      "filename": "SXSW25_AIForum_45",
+      "alt": "",
+      "sets": []
+    }
+  ]
+}
