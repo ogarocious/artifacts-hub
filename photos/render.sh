@@ -45,11 +45,19 @@ render_one() {
   cover=$(jq -r '.cover // (.photos[0].id // "")' "$manifest")
   canonical="$site_origin/$slug/"
 
+  # "og_logo": true stamps the Ogarocious Media logo at the bottom of the share
+  # image (for covers that don't already carry it). The cover file is untouched.
+  local og_tx="c_fill,g_auto,w_1200,h_630"
+  if [[ "$(jq -r '.og_logo // false' "$manifest")" == "true" ]]; then
+    og_tx="$og_tx/l_photos:_brand:ogarocious-media-logo,w_190/e_shadow:50,co_rgb:000000,x_0,y_2/fl_layer_apply,g_south,y_28"
+  fi
+  og_tx="$og_tx/f_jpg,q_auto"
+
   if [[ -n "$cover" && -n "$cloud" ]]; then
     if [[ -n "$folder" ]]; then
-      cover_url="https://res.cloudinary.com/$cloud/image/upload/c_fill,g_auto,w_1200,h_630,f_jpg,q_auto/$folder/$cover"
+      cover_url="https://res.cloudinary.com/$cloud/image/upload/$og_tx/$folder/$cover"
     else
-      cover_url="https://res.cloudinary.com/$cloud/image/upload/c_fill,g_auto,w_1200,h_630,f_jpg,q_auto/$cover"
+      cover_url="https://res.cloudinary.com/$cloud/image/upload/$og_tx/$cover"
     fi
   else
     cover_url="$site_origin/_shared/og-default.png"
