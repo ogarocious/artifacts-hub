@@ -57,6 +57,9 @@
   .hero-date:empty{display:none}
   .view-gallery{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.05rem;font-weight:500;background:rgba(245,238,224,0.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);color:var(--ivory-50);border:1px solid rgba(245,238,224,0.35);padding:1rem 2.6rem;border-radius:999px;cursor:pointer;transition:all 0.2s;margin-top:0.75rem;box-shadow:0 8px 30px rgba(10,7,5,0.35)}
   .view-gallery:hover{background:rgba(245,238,224,0.26);border-color:rgba(245,238,224,0.6)}
+  .hub-back{position:absolute;top:max(1rem,env(safe-area-inset-top));left:1rem;z-index:3;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem 1.05rem .55rem .85rem;border-radius:999px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:.9rem;font-weight:500;color:var(--ivory-50);text-decoration:none;background:rgba(15,11,8,0.45);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(245,238,224,0.28);text-shadow:0 1px 8px rgba(10,7,5,0.6);transition:background .15s,border-color .15s}
+  .hub-back:hover,.hub-back:focus-visible{background:rgba(15,11,8,0.7);border-color:rgba(245,238,224,0.55)}
+  .hub-back svg{width:16px;height:16px;flex:none}
   .hero-byline{position:absolute;bottom:1.5rem;left:0;right:0;text-align:center;z-index:2;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:0.78rem;color:var(--ivory-200);text-shadow:0 1px 10px rgba(10,7,5,0.6)}
 
   /* Sticky nav bar */
@@ -146,6 +149,7 @@
 </nav>
 
 <section class="hero" id="hero">
+  
   <img id="cover-img" class="cover-img" alt="" />
   <div class="scrim"></div>
   <div class="hero-content">

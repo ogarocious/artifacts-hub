@@ -70,6 +70,18 @@ render_one() {
   safe_canonical=$(printf '%s' "$canonical" | sed -e 's/[|&]/\\&/g')
   safe_cover=$(printf '%s' "$cover_url" | sed -e 's/[|&]/\\&/g')
 
+  # Back link to the client's hub page, if a photos/<client>/hub.json lists this gallery.
+  local hub_link="" hub_file hub_dir hub_name
+  for hub_file in "$script_dir"/*/hub.json; do
+    [[ -f "$hub_file" ]] || continue
+    if jq -e --arg s "$slug" '.galleries | index($s)' "$hub_file" >/dev/null; then
+      hub_dir=$(basename "$(dirname "$hub_file")")
+      hub_name=$(jq -r '.name' "$hub_file" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g')
+      hub_link="<a class=\"hub-back\" href=\"/$hub_dir/\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"/></svg>All $hub_name events</a>"
+      break
+    fi
+  done
+
   cp "$template" "$out"
   # BSD sed (macOS) needs -i ''.
   sed -i '' \
@@ -77,6 +89,7 @@ render_one() {
     -e "s|{{DESCRIPTION}}|$safe_desc|g" \
     -e "s|{{CANONICAL_URL}}|$safe_canonical|g" \
     -e "s|{{COVER_URL}}|$safe_cover|g" \
+    -e "s|{{HUB_LINK}}|$hub_link|g" \
     "$out"
 
   echo "rendered $slug (cover: $(basename "$cover_url"))"
