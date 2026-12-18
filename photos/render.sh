@@ -51,7 +51,7 @@ render_one() {
   if [[ "$(jq -r '.og_logo // false' "$manifest")" == "true" ]]; then
     og_tx="$og_tx/l_photos:_brand:ogarocious-media-logo,w_190/e_shadow:50,co_rgb:000000,x_0,y_2/fl_layer_apply,g_south,y_28"
   fi
-  og_tx="$og_tx/f_jpg,q_auto"
+  if [[ "$og_tx" == */* ]]; then og_tx="$og_tx/f_jpg,q_auto"; else og_tx="$og_tx,f_jpg,q_auto"; fi
 
   if [[ -n "$cover" && -n "$cloud" ]]; then
     if [[ -n "$folder" ]]; then
@@ -133,5 +133,9 @@ else
     render_one "$slug"
   done
 fi
+
+# Client hub pages (photos/<client>/hub.json) list a client's galleries.
+# Rebuild them every time, since a gallery's title or cover feeds its hub.
+node "$script_dir/render-hubs.cjs"
 
 build_admin_index
